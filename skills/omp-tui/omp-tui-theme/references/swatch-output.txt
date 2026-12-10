@@ -1,0 +1,1139 @@
+omp-tui-theme swatch | theme=dark (config dark) | symbol presets=unicode,nerd,ascii | plain | NO_COLOR/--plain strips colors
+
+== ThemeColor tokens (61) : theme "dark", truecolor, dark ==
+
+-- core
+███ accent                 #febc38            The quick brown fox
+███ success                #89d281            The quick brown fox
+███ error                  #fc3a4b            The quick brown fox
+███ warning                #e4c00f            The quick brown fox
+███ muted                  #777d88            The quick brown fox
+███ dim                    #5f6673            The quick brown fox
+███ text                   (terminal default) The quick brown fox
+
+-- border
+███ border                 #178fb9            The quick brown fox
+███ borderAccent           #0088fa            The quick brown fox
+███ borderMuted            #3d424a            The quick brown fox
+
+-- message
+███ assistantMessageText   (terminal default) The quick brown fox
+███ userMessageText        (terminal default) The quick brown fox
+███ customMessageText      (terminal default) The quick brown fox
+███ customMessageLabel     #b281d6            The quick brown fox
+███ thinkingText           #777d88            The quick brown fox
+
+-- tool
+███ toolTitle              (terminal default) The quick brown fox
+███ toolOutput             #777d88            The quick brown fox
+███ toolDiffAdded          #89d281            The quick brown fox
+███ toolDiffRemoved        #fc3a4b            The quick brown fox
+███ toolDiffContext        #777d88            The quick brown fox
+
+-- markdown
+███ mdHeading              #febc38            The quick brown fox
+███ mdLink                 #0088fa            The quick brown fox
+███ mdLinkUrl              #5f6673            The quick brown fox
+███ mdCode                 #e5c1ff            The quick brown fox
+███ mdCodeBlock            #9CDCFE            The quick brown fox
+███ mdCodeBlockBorder      #777d88            The quick brown fox
+███ mdQuote                #777d88            The quick brown fox
+███ mdQuoteBorder          #3d424a            The quick brown fox
+███ mdHr                   #3d424a            The quick brown fox
+███ mdListBullet           #febc38            The quick brown fox
+
+-- syntax
+███ syntaxComment          #6A9955            The quick brown fox
+███ syntaxKeyword          #569CD6            The quick brown fox
+███ syntaxFunction         #DCDCAA            The quick brown fox
+███ syntaxVariable         #9CDCFE            The quick brown fox
+███ syntaxString           #CE9178            The quick brown fox
+███ syntaxNumber           #B5CEA8            The quick brown fox
+███ syntaxType             #4EC9B0            The quick brown fox
+███ syntaxOperator         #D4D4D4            The quick brown fox
+███ syntaxPunctuation      #D4D4D4            The quick brown fox
+
+-- thinking
+███ thinkingOff            #3d424a            The quick brown fox
+███ thinkingMinimal        #5f6673            The quick brown fox
+███ thinkingLow            #178fb9            The quick brown fox
+███ thinkingMedium         #0088fa            The quick brown fox
+███ thinkingHigh           #b281d6            The quick brown fox
+███ thinkingXhigh          #e5c1ff            The quick brown fox
+--- thinkingMax            (ABSENT: fg() throws) 
+
+-- mode
+███ bashMode               #0088fa            The quick brown fox
+███ pythonMode             #e4c00f            The quick brown fox
+
+-- statusline
+███ statusLineSep          #808080            The quick brown fox
+███ statusLineModel        #d787af            The quick brown fox
+███ statusLinePath         #00afaf            The quick brown fox
+███ statusLineGitClean     #5faf5f            The quick brown fox
+███ statusLineGitDirty     #d7af5f            The quick brown fox
+███ statusLineContext      #8787af            The quick brown fox
+███ statusLineSpend        #5fafaf            The quick brown fox
+███ statusLineStaged       #5faf00            The quick brown fox
+███ statusLineDirty        #d7af00            The quick brown fox
+███ statusLineUntracked    #00afff            The quick brown fox
+███ statusLineOutput       #ff5faf            The quick brown fox
+███ statusLineCost         #ff5faf            The quick brown fox
+███ statusLineSubagents    #febc38            The quick brown fox
+
+== ThemeBg tokens (7) : use theme.bg(token, text), never fg() ==
+  Aa   selectedBg         #31363f    Highlighted/hovered/selected row. Wrap whole padded row: theme.bg('selectedBg', paddedRow).
+  Aa   userMessageBg      #221d1a    User chat bubble and the composer surface.
+  Aa   customMessageBg    #2a2530    Extension custom-message card background.
+  Aa   toolPendingBg      #1d2129    Tool card while running.
+  Aa   toolSuccessBg      #161a1f    Tool card after success.
+  Aa   toolErrorBg        #291d1d    Tool card after failure.
+  Aa   statusLineBg       #121212    Status line surface. Also the surface omp uses to decide `theme.isLight`.
+
+== Semantic status row (STATUS_COLOR + theme.status glyph) ==
+✔ success   -> fg("success")
+• done      -> fg("success")
+✘ error     -> fg("error")
+⏹ aborted   -> fg("error")
+⚠ warning   -> fg("warning")
+ⓘ info      -> fg("accent")
+⟳ running   -> fg("accent")
+⏳ pending   -> fg("muted")
+⦸ disabled  -> fg("dim")
+
+== Text styles ==
+bold  italic  underline  strike  inverse
+fg(text)  fgResolved(text) (contrast-safe fallback)
+fgOnBg:  text on selectedBg   bgFill:  accent on selectedBg 
+
+== Symbol preset "unicode" : 270 keys, via theme.symbol(key) / theme.<group>.<name> ==
+
+-- status.*
+  status.success                 ✔          w=1 U+2714
+  status.error                   ✘          w=1 U+2718
+  status.warning                 ⚠          w=1 U+26A0
+  status.info                    ⓘ          w=1 U+24D8
+  status.pending                 ⏳          w=2 U+23F3
+  status.disabled                ⦸          w=1 U+29B8
+  status.enabled                 ●          w=1 U+25CF
+  status.running                 ⟳          w=1 U+27F3
+  status.shadowed                ○          w=1 U+25CB
+  status.aborted                 ⏹          w=1 U+23F9
+  status.done                    •          w=1 U+2022
+
+-- nav.*
+  nav.cursor                     ❯          w=1 U+276F
+  nav.selected                   ➤          w=1 U+27A4
+  nav.expand                     ▸          w=1 U+25B8
+  nav.collapse                   ▾          w=1 U+25BE
+  nav.back                       ⟵          w=1 U+27F5
+
+-- tree.*
+  tree.branch                    ├─         w=2 U+251C U+2500
+  tree.last                      └─         w=2 U+2514 U+2500
+  tree.vertical                  │          w=1 U+2502
+  tree.horizontal                ─          w=1 U+2500
+  tree.hook                      └          w=1 U+2514
+
+-- progress.*
+  progress.filled                ━          w=1 U+2501
+  progress.empty                 ─          w=1 U+2500
+
+-- context.*
+  context.speculation            ╎          w=1 U+254E
+  context.compaction             ┃          w=1 U+2503
+
+-- boxRound.*
+  boxRound.topLeft               ╭          w=1 U+256D
+  boxRound.topRight              ╮          w=1 U+256E
+  boxRound.bottomLeft            ╰          w=1 U+2570
+  boxRound.bottomRight           ╯          w=1 U+256F
+  boxRound.horizontal            ─          w=1 U+2500
+  boxRound.vertical              │          w=1 U+2502
+
+-- boxDotted.*
+  boxDotted.horizontal           ┄          w=1 U+2504
+  boxDotted.vertical             ┆          w=1 U+2506
+
+-- boxSharp.*
+  boxSharp.topLeft               ┌          w=1 U+250C
+  boxSharp.topRight              ┐          w=1 U+2510
+  boxSharp.bottomLeft            └          w=1 U+2514
+  boxSharp.bottomRight           ┘          w=1 U+2518
+  boxSharp.horizontal            ─          w=1 U+2500
+  boxSharp.vertical              │          w=1 U+2502
+  boxSharp.cross                 ┼          w=1 U+253C
+  boxSharp.teeDown               ┬          w=1 U+252C
+  boxSharp.teeUp                 ┴          w=1 U+2534
+  boxSharp.teeRight              ├          w=1 U+251C
+  boxSharp.teeLeft               ┤          w=1 U+2524
+
+-- sep.*
+  sep.powerline                  ▕          w=1 U+2595
+  sep.powerlineThin              ┆          w=1 U+2506
+  sep.powerlineLeft              ▶          w=1 U+25B6
+  sep.powerlineRight             ◀          w=1 U+25C0
+  sep.powerlineThinLeft          >          w=1 U+003E
+  sep.powerlineThinRight         <          w=1 U+003C
+  sep.powerlineCapLeft           (empty)    w=0 
+  sep.block                      ▌          w=1 U+258C
+  sep.space                                 w=1 U+0020
+  sep.asciiLeft                  >          w=1 U+003E
+  sep.asciiRight                 <          w=1 U+003C
+  sep.dot                         ·         w=3 U+0020 U+00B7 U+0020
+  sep.slash                       /         w=3 U+0020 U+002F U+0020
+  sep.pipe                        │         w=3 U+0020 U+2502 U+0020
+
+-- icon.*
+  icon.model                     ⬢          w=1 U+2B22
+  icon.plan                      🗺         w=1 U+1F5FA
+  icon.prewalk                   🏃         w=2 U+1F3C3
+  icon.goal                      🎯         w=2 U+1F3AF
+  icon.pause                     ⏸          w=1 U+23F8
+  icon.loop                      ↻          w=1 U+21BB
+  icon.folder                    📁         w=2 U+1F4C1
+  icon.worktree                  🌳         w=2 U+1F333
+  icon.search                    🔍         w=2 U+1F50D
+  icon.scratchFolder             🗑         w=1 U+1F5D1
+  icon.file                      📄         w=2 U+1F4C4
+  icon.git                       ⎇          w=1 U+2387
+  icon.branch                    ⑂          w=1 U+2442
+  icon.pr                        ⤴          w=1 U+2934
+  icon.pin                       📌         w=2 U+1F4CC
+  icon.tokens                    🪙         w=2 U+1FA99
+  icon.context                   ◫          w=1 U+25EB
+  icon.cost                      💲         w=2 U+1F4B2
+  icon.subscription              (sub)      w=5 U+0028 U+0073 U+0075 U+0062 U+0029
+  icon.advisor                   👁         w=1 U+1F441
+  icon.advisorClosed             🙈         w=2 U+1F648
+  icon.time                      ⏱          w=1 U+23F1
+  icon.omp                       π          w=1 U+03C0
+  icon.ghost                     👻         w=2 U+1F47B
+  icon.agents                    👥         w=2 U+1F465
+  icon.job                       ⚙          w=1 U+2699
+  icon.cache                     💾         w=2 U+1F4BE
+  icon.cacheMiss                 ⊘          w=1 U+2298
+  icon.input                     ⤵          w=1 U+2935
+  icon.output                    ⤴          w=1 U+2934
+  icon.throughput                ⚡          w=2 U+26A1
+  icon.intelligence              🧠         w=2 U+1F9E0
+  icon.host                      🖥         w=1 U+1F5A5
+  icon.session                   🆔         w=2 U+1F194
+  icon.package                   📦         w=2 U+1F4E6
+  icon.warning                   ⚠          w=1 U+26A0
+  icon.rewind                    ↶          w=1 U+21B6
+  icon.auto                      ⟲          w=1 U+27F2
+  icon.fast                      ⚡          w=2 U+26A1
+  icon.extensionSkill            ✦          w=1 U+2726
+  icon.extensionTool             🛠         w=1 U+1F6E0
+  icon.extensionSlashCommand     ⌘          w=1 U+2318
+  icon.extensionMcp              🔌         w=2 U+1F50C
+  icon.extensionRule             ⚖          w=1 U+2696
+  icon.extensionHook             🪝         w=2 U+1FA9D
+  icon.extensionPrompt           ✎          w=1 U+270E
+  icon.extensionContextFile      📎         w=2 U+1F4CE
+  icon.extensionInstruction      📘         w=2 U+1F4D8
+  icon.vimNormal                 ■          w=1 U+25A0
+  icon.vimInsert                 ▎          w=1 U+258E
+  icon.vimVisual                 ◉          w=1 U+25C9
+  icon.vimVisualLine             ≡          w=1 U+2261
+  icon.vimReplace                ▁          w=1 U+2581
+  icon.mic                       🎤         w=2 U+1F3A4
+  icon.camera                    📷         w=2 U+1F4F7
+
+-- cmd.*
+  cmd.action                     ❯          w=1 U+276F
+  cmd.prompt                     ✎          w=1 U+270E
+  cmd.extension                  🧩         w=2 U+1F9E9
+  cmd.settings                   🎛         w=1 U+1F39B
+  cmd.gear                       ⚙          w=1 U+2699
+  cmd.shield                     🛡         w=1 U+1F6E1
+  cmd.wave                       ∿          w=1 U+223F
+  cmd.compass                    🧭         w=2 U+1F9ED
+  cmd.inbox                      📥         w=2 U+1F4E5
+  cmd.swap                       ⇄          w=1 U+21C4
+  cmd.expand                     ⤢          w=1 U+2922
+  cmd.computer                   🖥         w=1 U+1F5A5
+  cmd.eye                        👁         w=1 U+1F441
+  cmd.todo                       ☑          w=1 U+2611
+  cmd.stats                      📊         w=2 U+1F4CA
+  cmd.news                       📰         w=2 U+1F4F0
+  cmd.keyboard                   ⌨          w=1 U+2328
+  cmd.export                     📤         w=2 U+1F4E4
+  cmd.clipboard                  📋         w=2 U+1F4CB
+  cmd.share                      ↗          w=1 U+2197
+  cmd.broadcast                  📡         w=2 U+1F4E1
+  cmd.globe                      🌐         w=2 U+1F310
+  cmd.copy                       ⧉          w=1 U+29C9
+  cmd.plus                       ✚          w=1 U+271A
+  cmd.restart                    ↻          w=1 U+21BB
+  cmd.eraser                     🧹         w=2 U+1F9F9
+  cmd.trash                      🗑         w=1 U+1F5D1
+  cmd.compress                   🗜         w=1 U+1F5DC
+  cmd.vibrate                    📳         w=2 U+1F4F3
+  cmd.handoff                    ➦          w=1 U+27A6
+  cmd.history                    🕘         w=2 U+1F558
+  cmd.question                   ❓          w=2 U+2753
+  cmd.rocket                     🚀         w=2 U+1F680
+  cmd.stethoscope                🩺         w=2 U+1FA7A
+  cmd.redo                       🔁         w=2 U+1F501
+  cmd.bug                        🐛         w=2 U+1F41B
+  cmd.memory                     🧠         w=2 U+1F9E0
+  cmd.pencil                     ✏          w=1 U+270F
+  cmd.folderMove                 📂         w=2 U+1F4C2
+  cmd.folderPlus                 📁         w=2 U+1F4C1
+  cmd.folderMinus                📁         w=2 U+1F4C1
+  cmd.hammer                     🔨         w=2 U+1F528
+  cmd.power                      ⏻          w=1 U+23FB
+  cmd.cart                       🛒         w=2 U+1F6D2
+
+-- thinking.*
+  thinking.minimal               ○ min      w=5 U+25CB U+0020 U+006D U+0069 U+006E
+  thinking.low                   ◔ low      w=5 U+25D4 U+0020 U+006C U+006F U+0077
+  thinking.medium                ◑ med      w=5 U+25D1 U+0020 U+006D U+0065 U+0064
+  thinking.high                  ◒ high     w=6 U+25D2 U+0020 U+0068 U+0069 U+0067 U+0068
+  thinking.xhigh                 ◕ xhigh    w=7 U+25D5 U+0020 U+0078 U+0068 U+0069 U+0067 U+0068
+  thinking.max                   ◉ max      w=5 U+25C9 U+0020 U+006D U+0061 U+0078
+  thinking.autoPending           ⟳          w=1 U+27F3
+
+-- checkbox.*
+  checkbox.checked               ☑          w=1 U+2611
+  checkbox.unchecked             ☐          w=1 U+2610
+
+-- radio.*
+  radio.selected                 ◉          w=1 U+25C9
+  radio.unselected               ○          w=1 U+25CB
+
+-- format.*
+  format.bullet                  •          w=1 U+2022
+  format.dash                    —          w=1 U+2014
+  format.bracketLeft             ⟦          w=1 U+27E6
+  format.bracketRight            ⟧          w=1 U+27E7
+
+-- md.*
+  md.quoteBorder                 ▏          w=1 U+258F
+  md.hrChar                      ─          w=1 U+2500
+  md.bullet                      •          w=1 U+2022
+  md.colorSwatch                 ■          w=1 U+25A0
+
+-- advisor.*
+  advisor.rail                   ▎          w=1 U+258E
+
+-- skill.*
+  skill.rail                     ▎          w=1 U+258E
+
+-- lang.*
+  lang.default                   ⌘          w=1 U+2318
+  lang.typescript                🟦         w=2 U+1F7E6
+  lang.javascript                🟨         w=2 U+1F7E8
+  lang.python                    🐍         w=2 U+1F40D
+  lang.rust                      🦀         w=2 U+1F980
+  lang.go                        🐹         w=2 U+1F439
+  lang.java                      ☕          w=2 U+2615
+  lang.c                         Ⓒ          w=1 U+24B8
+  lang.cpp                       ➕          w=2 U+2795
+  lang.csharp                    ♯          w=1 U+266F
+  lang.ruby                      💎         w=2 U+1F48E
+  lang.julia                     Ⓙ          w=1 U+24BF
+  lang.php                       🐘         w=2 U+1F418
+  lang.swift                     🕊         w=1 U+1F54A
+  lang.kotlin                    🅺         w=1 U+1F17A
+  lang.shell                     💻         w=2 U+1F4BB
+  lang.html                      🌐         w=2 U+1F310
+  lang.css                       🎨         w=2 U+1F3A8
+  lang.json                      🧾         w=2 U+1F9FE
+  lang.yaml                      📋         w=2 U+1F4CB
+  lang.markdown                  📝         w=2 U+1F4DD
+  lang.sql                       🗄         w=1 U+1F5C4
+  lang.docker                    🐳         w=2 U+1F433
+  lang.lua                       🌙         w=2 U+1F319
+  lang.text                      🗒         w=1 U+1F5D2
+  lang.env                       🔧         w=2 U+1F527
+  lang.toml                      🧾         w=2 U+1F9FE
+  lang.xml                       ⟨⟩         w=2 U+27E8 U+27E9
+  lang.ini                       ⚙          w=1 U+2699
+  lang.conf                      ⚙          w=1 U+2699
+  lang.log                       📜         w=2 U+1F4DC
+  lang.csv                       📑         w=2 U+1F4D1
+  lang.tsv                       📑         w=2 U+1F4D1
+  lang.image                     🖼         w=1 U+1F5BC
+  lang.pdf                       📕         w=2 U+1F4D5
+  lang.archive                   🗜         w=1 U+1F5DC
+  lang.binary                    ⚙          w=1 U+2699
+
+-- chip.*
+  chip.image                     🖼         w=1 U+1F5BC
+  chip.video                     🎞         w=1 U+1F39E
+  chip.paste                     📄         w=2 U+1F4C4
+
+-- tab.*
+  tab.appearance                 🎨         w=2 U+1F3A8
+  tab.model                      🤖         w=2 U+1F916
+  tab.interaction                ⌨          w=1 U+2328
+  tab.context                    📋         w=2 U+1F4CB
+  tab.files                      📁         w=2 U+1F4C1
+  tab.shell                      💻         w=2 U+1F4BB
+  tab.tools                      🔧         w=2 U+1F527
+  tab.memory                     🧠         w=2 U+1F9E0
+  tab.tasks                      📦         w=2 U+1F4E6
+  tab.providers                  🌐         w=2 U+1F310
+
+-- tool.*
+  tool.write                     ✎          w=1 U+270E
+  tool.edit                      ✎          w=1 U+270E
+  tool.bash                      ❯          w=1 U+276F
+  tool.ssh                       ⇄          w=1 U+21C4
+  tool.lsp                       💡         w=2 U+1F4A1
+  tool.gh                        ⎇          w=1 U+2387
+  tool.webSearch                 ⌕          w=1 U+2315
+  tool.exa                       🔭         w=2 U+1F52D
+  tool.browser                   🌐         w=2 U+1F310
+  tool.eval                      ▶          w=1 U+25B6
+  tool.debug                     🐞         w=2 U+1F41E
+  tool.mcp                       🔌         w=2 U+1F50C
+  tool.job                       ⚙          w=1 U+2699
+  tool.launch                    🚀         w=2 U+1F680
+  tool.task                      ⇶          w=1 U+21F6
+  tool.todo                      ☑          w=1 U+2611
+  tool.memory                    🧠         w=2 U+1F9E0
+  tool.ask                       ?          w=1 U+003F
+  tool.resolve                   ✓          w=1 U+2713
+  tool.review                    ◉          w=1 U+25C9
+  tool.goal                      ◎          w=1 U+25CE
+  tool.irc                       ✉          w=1 U+2709
+  tool.delete                    🗑         w=1 U+1F5D1
+  tool.move                      ➜          w=1 U+279C
+
+-- key.*
+  key.ctrl                       Ctrl       w=4 U+0043 U+0074 U+0072 U+006C
+  key.ctrlMac                    ⌃          w=1 U+2303
+  key.shift                      ⇧          w=1 U+21E7
+  key.alt                        Alt        w=3 U+0041 U+006C U+0074
+  key.altMac                     ⌥          w=1 U+2325
+  key.super                      Super      w=5 U+0053 U+0075 U+0070 U+0065 U+0072
+  key.superMac                   ⌘          w=1 U+2318
+  key.joiner                     (empty)    w=0 
+  key.enter                      ⏎          w=1 U+23CE
+  key.esc                        ⎋          w=1 U+238B
+  key.tab                        ⇥          w=1 U+21E5
+  key.backspace                  ⌫          w=1 U+232B
+  key.delete                     ⌦          w=1 U+2326
+  key.space                      ␣          w=1 U+2423
+  key.up                         ↑          w=1 U+2191
+  key.down                       ↓          w=1 U+2193
+  key.left                       ←          w=1 U+2190
+  key.right                      →          w=1 U+2192
+
+-- spinner frames
+  status    ⣾ ⣽ ⣻ ⢿ ⡿ ⣟ ⣯ ⣷
+  activity  ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏
+
+== Symbol preset "nerd" : 270 keys, via theme.symbol(key) / theme.<group>.<name> ==
+
+-- status.*
+  status.success                           w=1 U+F00C
+  status.error                             w=1 U+F00D
+  status.warning                           w=1 U+F12A
+  status.info                              w=1 U+F129
+  status.pending                           w=1 U+F254
+  status.disabled                          w=1 U+F05E
+  status.enabled                           w=1 U+F111
+  status.running                           w=1 U+F110
+  status.shadowed                          w=1 U+F10C
+  status.aborted                           w=1 U+F04D
+  status.done                    •          w=1 U+2022
+
+-- nav.*
+  nav.cursor                               w=1 U+F054
+  nav.selected                             w=1 U+F178
+  nav.expand                               w=1 U+F0DA
+  nav.collapse                             w=1 U+F0D7
+  nav.back                                 w=1 U+F060
+
+-- tree.*
+  tree.branch                    ├─         w=2 U+251C U+2500
+  tree.last                      └─         w=2 U+2514 U+2500
+  tree.vertical                  │          w=1 U+2502
+  tree.horizontal                ─          w=1 U+2500
+  tree.hook                      └          w=1 U+2514
+
+-- progress.*
+  progress.filled                ━          w=1 U+2501
+  progress.empty                 ─          w=1 U+2500
+
+-- context.*
+  context.speculation            󰕝         w=1 U+F055D
+  context.compaction             󰁨         w=1 U+F0068
+
+-- boxRound.*
+  boxRound.topLeft               ╭          w=1 U+256D
+  boxRound.topRight              ╮          w=1 U+256E
+  boxRound.bottomLeft            ╰          w=1 U+2570
+  boxRound.bottomRight           ╯          w=1 U+256F
+  boxRound.horizontal            ─          w=1 U+2500
+  boxRound.vertical              │          w=1 U+2502
+
+-- boxDotted.*
+  boxDotted.horizontal           ┄          w=1 U+2504
+  boxDotted.vertical             ┆          w=1 U+2506
+
+-- boxSharp.*
+  boxSharp.topLeft               ┌          w=1 U+250C
+  boxSharp.topRight              ┐          w=1 U+2510
+  boxSharp.bottomLeft            └          w=1 U+2514
+  boxSharp.bottomRight           ┘          w=1 U+2518
+  boxSharp.horizontal            ─          w=1 U+2500
+  boxSharp.vertical              │          w=1 U+2502
+  boxSharp.cross                 ┼          w=1 U+253C
+  boxSharp.teeDown               ┬          w=1 U+252C
+  boxSharp.teeUp                 ┴          w=1 U+2534
+  boxSharp.teeRight              ├          w=1 U+251C
+  boxSharp.teeLeft               ┤          w=1 U+2524
+
+-- sep.*
+  sep.powerline                            w=1 U+E0B0
+  sep.powerlineThin                        w=1 U+E0B1
+  sep.powerlineLeft                        w=1 U+E0B0
+  sep.powerlineRight                       w=1 U+E0B2
+  sep.powerlineThinLeft                    w=1 U+E0B1
+  sep.powerlineThinRight                   w=1 U+E0B3
+  sep.powerlineCapLeft                     w=1 U+E0B6
+  sep.block                      █          w=1 U+2588
+  sep.space                                 w=1 U+0020
+  sep.asciiLeft                  >          w=1 U+003E
+  sep.asciiRight                 <          w=1 U+003C
+  sep.dot                         ·         w=3 U+0020 U+00B7 U+0020
+  sep.slash                                w=1 U+E0BB
+  sep.pipe                                 w=1 U+E0B3
+
+-- icon.*
+  icon.model                               w=1 U+EC19
+  icon.plan                                w=1 U+F2D2
+  icon.prewalk                             w=1 U+F29D
+  icon.goal                                w=1 U+F140
+  icon.pause                               w=1 U+F04C
+  icon.loop                                w=1 U+F021
+  icon.folder                              w=1 U+F115
+  icon.worktree                            w=1 U+F0E8
+  icon.search                              w=1 U+F002
+  icon.scratchFolder                       w=1 U+F014
+  icon.file                                w=1 U+F15B
+  icon.git                                 w=1 U+F1D3
+  icon.branch                              w=1 U+F126
+  icon.pr                                  w=1 U+EA64
+  icon.pin                                 w=1 U+F08D
+  icon.tokens                              w=1 U+E26B
+  icon.context                             w=1 U+E70F
+  icon.cost                                w=1 U+F155
+  icon.subscription              󰙺         w=1 U+F067A
+  icon.advisor                             w=1 U+EA70
+  icon.advisorClosed                       w=1 U+EAE7
+  icon.time                                w=1 U+F017
+  icon.omp                       󰵗         w=1 U+F0D57
+  icon.ghost                     󰊠         w=1 U+F02A0
+  icon.agents                              w=1 U+F0C0
+  icon.job                                 w=1 U+F013
+  icon.cache                               w=1 U+F1C0
+  icon.cacheMiss                           w=1 U+F05E
+  icon.input                               w=1 U+F090
+  icon.output                              w=1 U+F08B
+  icon.throughput                          w=1 U+F0E4
+  icon.intelligence                        w=1 U+EE9C
+  icon.host                                w=1 U+F109
+  icon.session                   󰁑         w=1 U+F0051
+  icon.package                             w=1 U+F487
+  icon.warning                             w=1 U+F071
+  icon.rewind                              w=1 U+F0E2
+  icon.auto                      󰁨         w=1 U+F0068
+  icon.fast                                w=1 U+F0E7
+  icon.extensionSkill                      w=1 U+F0EB
+  icon.extensionTool                       w=1 U+F0AD
+  icon.extensionSlashCommand               w=1 U+F120
+  icon.extensionMcp                        w=1 U+F1E6
+  icon.extensionRule                       w=1 U+F0E3
+  icon.extensionHook                       w=1 U+F0C1
+  icon.extensionPrompt                     w=1 U+F075
+  icon.extensionContextFile                w=1 U+F0F6
+  icon.extensionInstruction                w=1 U+F02D
+  icon.vimNormal                           w=1 U+F0C8
+  icon.vimInsert                           w=1 U+F040
+  icon.vimVisual                           w=1 U+F06E
+  icon.vimVisualLine                       w=1 U+F0C9
+  icon.vimReplace                          w=1 U+F0EC
+  icon.mic                                 w=1 U+F130
+  icon.camera                              w=1 U+F083
+
+-- cmd.*
+  cmd.action                               w=1 U+EA85
+  cmd.prompt                     󰺫         w=1 U+F0EAB
+  cmd.extension                            w=1 U+F12E
+  cmd.settings                             w=1 U+F1DE
+  cmd.gear                                 w=1 U+EB51
+  cmd.shield                               w=1 U+F132
+  cmd.wave                       󰥛         w=1 U+F095B
+  cmd.compass                              w=1 U+F14E
+  cmd.inbox                                w=1 U+F01C
+  cmd.swap                       󰓡         w=1 U+F04E1
+  cmd.expand                     󰁌         w=1 U+F004C
+  cmd.computer                             w=1 U+F108
+  cmd.eye                                  w=1 U+F06E
+  cmd.todo                                 w=1 U+F0AE
+  cmd.stats                                w=1 U+F080
+  cmd.news                                 w=1 U+F1EA
+  cmd.keyboard                             w=1 U+F11C
+  cmd.export                               w=1 U+F08E
+  cmd.clipboard                            w=1 U+F0EA
+  cmd.share                                w=1 U+F1E0
+  cmd.broadcast                            w=1 U+EAAD
+  cmd.globe                                w=1 U+F0AC
+  cmd.copy                                 w=1 U+F0C5
+  cmd.plus                                 w=1 U+F055
+  cmd.restart                    󰜉         w=1 U+F0709
+  cmd.eraser                               w=1 U+F12D
+  cmd.trash                                w=1 U+F014
+  cmd.compress                             w=1 U+F066
+  cmd.vibrate                    󰕦         w=1 U+F0566
+  cmd.handoff                              w=1 U+F064
+  cmd.history                    󰋚         w=1 U+F02DA
+  cmd.question                             w=1 U+F059
+  cmd.rocket                               w=1 U+F135
+  cmd.stethoscope                          w=1 U+F0F1
+  cmd.redo                       󰑎         w=1 U+F044E
+  cmd.bug                                  w=1 U+F188
+  cmd.memory                     󰍛         w=1 U+F035B
+  cmd.pencil                               w=1 U+F044
+  cmd.folderMove                 󰉒         w=1 U+F0252
+  cmd.folderPlus                 󰉗         w=1 U+F0257
+  cmd.folderMinus                󰉘         w=1 U+F0258
+  cmd.hammer                     󰣪         w=1 U+F08EA
+  cmd.power                                w=1 U+F011
+  cmd.cart                                 w=1 U+F07A
+
+-- thinking.*
+  thinking.minimal               󰪞 min     w=5 U+F0A9E U+0020 U+006D U+0069 U+006E
+  thinking.low                   󰪟 low     w=5 U+F0A9F U+0020 U+006C U+006F U+0077
+  thinking.medium                󰪡 med     w=5 U+F0AA1 U+0020 U+006D U+0065 U+0064
+  thinking.high                  󰪣 high    w=6 U+F0AA3 U+0020 U+0068 U+0069 U+0067 U+0068
+  thinking.xhigh                 󰪥 xhi     w=5 U+F0AA5 U+0020 U+0078 U+0068 U+0069
+  thinking.max                    max      w=5 U+F06D U+0020 U+006D U+0061 U+0078
+  thinking.autoPending                     w=1 U+F074
+
+-- checkbox.*
+  checkbox.checked                         w=1 U+F14A
+  checkbox.unchecked                       w=1 U+F096
+
+-- radio.*
+  radio.selected                           w=1 U+F192
+  radio.unselected                         w=1 U+F10C
+
+-- format.*
+  format.bullet                            w=1 U+F111
+  format.dash                    –          w=1 U+2013
+  format.bracketLeft             ⟨          w=1 U+27E8
+  format.bracketRight            ⟩          w=1 U+27E9
+
+-- md.*
+  md.quoteBorder                 │          w=1 U+2502
+  md.hrChar                      ─          w=1 U+2500
+  md.bullet                                w=1 U+F111
+  md.colorSwatch                 ■          w=1 U+25A0
+
+-- advisor.*
+  advisor.rail                   ▎          w=1 U+258E
+
+-- skill.*
+  skill.rail                     ▎          w=1 U+258E
+
+-- lang.*
+  lang.default                   (empty)    w=0 
+  lang.typescript                          w=1 U+E628
+  lang.javascript                          w=1 U+E60C
+  lang.python                              w=1 U+E606
+  lang.rust                                w=1 U+E7A8
+  lang.go                                  w=1 U+E627
+  lang.java                                w=1 U+E738
+  lang.c                                   w=1 U+E61E
+  lang.cpp                                 w=1 U+E61D
+  lang.csharp                              w=1 U+E7B2
+  lang.ruby                                w=1 U+E791
+  lang.julia                               w=1 U+E624
+  lang.php                                 w=1 U+E608
+  lang.swift                               w=1 U+E755
+  lang.kotlin                              w=1 U+E634
+  lang.shell                               w=1 U+E795
+  lang.html                                w=1 U+E736
+  lang.css                                 w=1 U+E749
+  lang.json                                w=1 U+E60B
+  lang.yaml                                w=1 U+E615
+  lang.markdown                            w=1 U+E609
+  lang.sql                                 w=1 U+E706
+  lang.docker                              w=1 U+E7B0
+  lang.lua                                 w=1 U+E620
+  lang.text                                w=1 U+E612
+  lang.env                                 w=1 U+E615
+  lang.toml                                w=1 U+E615
+  lang.xml                       󰗀         w=1 U+F05C0
+  lang.ini                                 w=1 U+E615
+  lang.conf                                w=1 U+E615
+  lang.log                       󰌱         w=1 U+F0331
+  lang.csv                       󰈛         w=1 U+F021B
+  lang.tsv                       󰈛         w=1 U+F021B
+  lang.image                     󰈟         w=1 U+F021F
+  lang.pdf                       󰈦         w=1 U+F0226
+  lang.archive                             w=1 U+F187
+  lang.binary                    󰆚         w=1 U+F019A
+
+-- chip.*
+  chip.image                               w=1 U+F03E
+  chip.video                               w=1 U+F008
+  chip.paste                               w=1 U+F15C
+
+-- tab.*
+  tab.appearance                 󰃣         w=1 U+F00E3
+  tab.model                      󰚩         w=1 U+F06A9
+  tab.interaction                󰌌         w=1 U+F030C
+  tab.context                    󰘸         w=1 U+F0638
+  tab.files                      󰈔         w=1 U+F0214
+  tab.shell                      󰆍         w=1 U+F018D
+  tab.tools                      󰠭         w=1 U+F082D
+  tab.memory                     󰧑         w=1 U+F09D1
+  tab.tasks                      󰐱         w=1 U+F0431
+  tab.providers                  󰖟         w=1 U+F059F
+
+-- tool.*
+  tool.write                               w=1 U+EA7F
+  tool.edit                                w=1 U+EA73
+  tool.bash                                w=1 U+EBCA
+  tool.ssh                                 w=1 U+EB3A
+  tool.lsp                                 w=1 U+EA61
+  tool.gh                                  w=1 U+EA84
+  tool.webSearch                           w=1 U+EB01
+  tool.exa                                 w=1 U+EB68
+  tool.browser                             w=1 U+EAAE
+  tool.eval                                w=1 U+EBAF
+  tool.debug                               w=1 U+EAD8
+  tool.mcp                                 w=1 U+EB2D
+  tool.job                                 w=1 U+EBA2
+  tool.launch                              w=1 U+F135
+  tool.task                                w=1 U+F4A0
+  tool.todo                                w=1 U+EAB3
+  tool.memory                              w=1 U+EACE
+  tool.ask                                 w=1 U+EAC7
+  tool.resolve                             w=1 U+EBB1
+  tool.review                              w=1 U+EA70
+  tool.goal                                w=1 U+EBF8
+  tool.irc                                 w=1 U+F086
+  tool.delete                              w=1 U+F12D
+  tool.move                                w=1 U+F061
+
+-- key.*
+  key.ctrl                       Ctrl       w=4 U+0043 U+0074 U+0072 U+006C
+  key.ctrlMac                    󰘴         w=1 U+F0634
+  key.shift                      󰘶         w=1 U+F0636
+  key.alt                        Alt        w=3 U+0041 U+006C U+0074
+  key.altMac                     󰘵         w=1 U+F0635
+  key.super                      Super      w=5 U+0053 U+0075 U+0070 U+0065 U+0072
+  key.superMac                   󰘳         w=1 U+F0633
+  key.joiner                                w=1 U+0020
+  key.enter                      󰌑         w=1 U+F0311
+  key.esc                        󱊷         w=1 U+F12B7
+  key.tab                        󰌒         w=1 U+F0312
+  key.backspace                  󰁮         w=1 U+F006E
+  key.delete                     󰹾         w=1 U+F0E7E
+  key.space                      󱁐         w=1 U+F1050
+  key.up                         ↑          w=1 U+2191
+  key.down                       ↓          w=1 U+2193
+  key.left                       ←          w=1 U+2190
+  key.right                      →          w=1 U+2192
+
+-- spinner frames
+  status    󱑖 󱑋 󱑌 󱑍 󱑎 󱑏 󱑐 󱑑 󱑒 󱑓 󱑔 󱑕
+  activity  ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏
+
+== Symbol preset "ascii" : 270 keys, via theme.symbol(key) / theme.<group>.<name> ==
+
+-- status.*
+  status.success                 [ok]       w=4 U+005B U+006F U+006B U+005D
+  status.error                   [!!]       w=4 U+005B U+0021 U+0021 U+005D
+  status.warning                 [!]        w=3 U+005B U+0021 U+005D
+  status.info                    [i]        w=3 U+005B U+0069 U+005D
+  status.pending                 [*]        w=3 U+005B U+002A U+005D
+  status.disabled                [ ]        w=3 U+005B U+0020 U+005D
+  status.enabled                 [x]        w=3 U+005B U+0078 U+005D
+  status.running                 [~]        w=3 U+005B U+007E U+005D
+  status.shadowed                [/]        w=3 U+005B U+002F U+005D
+  status.aborted                 [-]        w=3 U+005B U+002D U+005D
+  status.done                    *          w=1 U+002A
+
+-- nav.*
+  nav.cursor                     >          w=1 U+003E
+  nav.selected                   ->         w=2 U+002D U+003E
+  nav.expand                     +          w=1 U+002B
+  nav.collapse                   -          w=1 U+002D
+  nav.back                       <-         w=2 U+003C U+002D
+
+-- tree.*
+  tree.branch                    |--        w=3 U+007C U+002D U+002D
+  tree.last                      '--        w=3 U+0027 U+002D U+002D
+  tree.vertical                  |          w=1 U+007C
+  tree.horizontal                -          w=1 U+002D
+  tree.hook                      `-         w=2 U+0060 U+002D
+
+-- progress.*
+  progress.filled                =          w=1 U+003D
+  progress.empty                 -          w=1 U+002D
+
+-- context.*
+  context.speculation            :          w=1 U+003A
+  context.compaction             |          w=1 U+007C
+
+-- boxRound.*
+  boxRound.topLeft               +          w=1 U+002B
+  boxRound.topRight              +          w=1 U+002B
+  boxRound.bottomLeft            +          w=1 U+002B
+  boxRound.bottomRight           +          w=1 U+002B
+  boxRound.horizontal            -          w=1 U+002D
+  boxRound.vertical              |          w=1 U+007C
+
+-- boxDotted.*
+  boxDotted.horizontal           -          w=1 U+002D
+  boxDotted.vertical             :          w=1 U+003A
+
+-- boxSharp.*
+  boxSharp.topLeft               +          w=1 U+002B
+  boxSharp.topRight              +          w=1 U+002B
+  boxSharp.bottomLeft            +          w=1 U+002B
+  boxSharp.bottomRight           +          w=1 U+002B
+  boxSharp.horizontal            -          w=1 U+002D
+  boxSharp.vertical              |          w=1 U+007C
+  boxSharp.cross                 +          w=1 U+002B
+  boxSharp.teeDown               +          w=1 U+002B
+  boxSharp.teeUp                 +          w=1 U+002B
+  boxSharp.teeRight              +          w=1 U+002B
+  boxSharp.teeLeft               +          w=1 U+002B
+
+-- sep.*
+  sep.powerline                  >          w=1 U+003E
+  sep.powerlineThin              >          w=1 U+003E
+  sep.powerlineLeft              >          w=1 U+003E
+  sep.powerlineRight             <          w=1 U+003C
+  sep.powerlineThinLeft          >          w=1 U+003E
+  sep.powerlineThinRight         <          w=1 U+003C
+  sep.powerlineCapLeft           (empty)    w=0 
+  sep.block                      #          w=1 U+0023
+  sep.space                                 w=1 U+0020
+  sep.asciiLeft                  >          w=1 U+003E
+  sep.asciiRight                 <          w=1 U+003C
+  sep.dot                         -         w=3 U+0020 U+002D U+0020
+  sep.slash                       /         w=3 U+0020 U+002F U+0020
+  sep.pipe                        |         w=3 U+0020 U+007C U+0020
+
+-- icon.*
+  icon.model                     [M]        w=3 U+005B U+004D U+005D
+  icon.plan                      (empty)    w=0 
+  icon.prewalk                   (empty)    w=0 
+  icon.goal                      (empty)    w=0 
+  icon.pause                     ||         w=2 U+007C U+007C
+  icon.loop                      loop       w=4 U+006C U+006F U+006F U+0070
+  icon.folder                    [D]        w=3 U+005B U+0044 U+005D
+  icon.worktree                  [wt]       w=4 U+005B U+0077 U+0074 U+005D
+  icon.search                    [/]        w=3 U+005B U+002F U+005D
+  icon.scratchFolder             [T]        w=3 U+005B U+0054 U+005D
+  icon.file                      [F]        w=3 U+005B U+0046 U+005D
+  icon.git                       git:       w=4 U+0067 U+0069 U+0074 U+003A
+  icon.branch                    @          w=1 U+0040
+  icon.pr                        PR         w=2 U+0050 U+0052
+  icon.pin                       *          w=1 U+002A
+  icon.tokens                    tok:       w=4 U+0074 U+006F U+006B U+003A
+  icon.context                   ctx:       w=4 U+0063 U+0074 U+0078 U+003A
+  icon.cost                      $          w=1 U+0024
+  icon.subscription              (sub)      w=5 U+0028 U+0073 U+0075 U+0062 U+0029
+  icon.advisor                   (adv)      w=5 U+0028 U+0061 U+0064 U+0076 U+0029
+  icon.advisorClosed             (adv)      w=5 U+0028 U+0061 U+0064 U+0076 U+0029
+  icon.time                      t:         w=2 U+0074 U+003A
+  icon.omp                       pi         w=2 U+0070 U+0069
+  icon.ghost                     @          w=1 U+0040
+  icon.agents                    AG         w=2 U+0041 U+0047
+  icon.job                       bg         w=2 U+0062 U+0067
+  icon.cache                     cache      w=5 U+0063 U+0061 U+0063 U+0068 U+0065
+  icon.cacheMiss                 !          w=1 U+0021
+  icon.input                     in:        w=3 U+0069 U+006E U+003A
+  icon.output                    out:       w=4 U+006F U+0075 U+0074 U+003A
+  icon.throughput                tok/s:     w=6 U+0074 U+006F U+006B U+002F U+0073 U+003A
+  icon.intelligence              IQ         w=2 U+0049 U+0051
+  icon.host                      host       w=4 U+0068 U+006F U+0073 U+0074
+  icon.session                   id         w=2 U+0069 U+0064
+  icon.package                   [P]        w=3 U+005B U+0050 U+005D
+  icon.warning                   [!]        w=3 U+005B U+0021 U+005D
+  icon.rewind                    <-         w=2 U+003C U+002D
+  icon.auto                      [A]        w=3 U+005B U+0041 U+005D
+  icon.fast                      >>         w=2 U+003E U+003E
+  icon.extensionSkill            SK         w=2 U+0053 U+004B
+  icon.extensionTool             TL         w=2 U+0054 U+004C
+  icon.extensionSlashCommand     /          w=1 U+002F
+  icon.extensionMcp              MCP        w=3 U+004D U+0043 U+0050
+  icon.extensionRule             RL         w=2 U+0052 U+004C
+  icon.extensionHook             HK         w=2 U+0048 U+004B
+  icon.extensionPrompt           PR         w=2 U+0050 U+0052
+  icon.extensionContextFile      CF         w=2 U+0043 U+0046
+  icon.extensionInstruction      IN         w=2 U+0049 U+004E
+  icon.vimNormal                 N          w=1 U+004E
+  icon.vimInsert                 I          w=1 U+0049
+  icon.vimVisual                 V          w=1 U+0056
+  icon.vimVisualLine             L          w=1 U+004C
+  icon.vimReplace                R          w=1 U+0052
+  icon.mic                       MIC        w=3 U+004D U+0049 U+0043
+  icon.camera                    [o]        w=3 U+005B U+006F U+005D
+
+-- cmd.*
+  cmd.action                     (empty)    w=0 
+  cmd.prompt                     (empty)    w=0 
+  cmd.extension                  (empty)    w=0 
+  cmd.settings                   (empty)    w=0 
+  cmd.gear                       (empty)    w=0 
+  cmd.shield                     (empty)    w=0 
+  cmd.wave                       (empty)    w=0 
+  cmd.compass                    (empty)    w=0 
+  cmd.inbox                      (empty)    w=0 
+  cmd.swap                       (empty)    w=0 
+  cmd.expand                     (empty)    w=0 
+  cmd.computer                   (empty)    w=0 
+  cmd.eye                        (empty)    w=0 
+  cmd.todo                       (empty)    w=0 
+  cmd.stats                      (empty)    w=0 
+  cmd.news                       (empty)    w=0 
+  cmd.keyboard                   (empty)    w=0 
+  cmd.export                     (empty)    w=0 
+  cmd.clipboard                  (empty)    w=0 
+  cmd.share                      (empty)    w=0 
+  cmd.broadcast                  (empty)    w=0 
+  cmd.globe                      (empty)    w=0 
+  cmd.copy                       (empty)    w=0 
+  cmd.plus                       (empty)    w=0 
+  cmd.restart                    (empty)    w=0 
+  cmd.eraser                     (empty)    w=0 
+  cmd.trash                      (empty)    w=0 
+  cmd.compress                   (empty)    w=0 
+  cmd.vibrate                    (empty)    w=0 
+  cmd.handoff                    (empty)    w=0 
+  cmd.history                    (empty)    w=0 
+  cmd.question                   (empty)    w=0 
+  cmd.rocket                     (empty)    w=0 
+  cmd.stethoscope                (empty)    w=0 
+  cmd.redo                       (empty)    w=0 
+  cmd.bug                        (empty)    w=0 
+  cmd.memory                     (empty)    w=0 
+  cmd.pencil                     (empty)    w=0 
+  cmd.folderMove                 (empty)    w=0 
+  cmd.folderPlus                 (empty)    w=0 
+  cmd.folderMinus                (empty)    w=0 
+  cmd.hammer                     (empty)    w=0 
+  cmd.power                      (empty)    w=0 
+  cmd.cart                       (empty)    w=0 
+
+-- thinking.*
+  thinking.minimal               [min]      w=5 U+005B U+006D U+0069 U+006E U+005D
+  thinking.low                   [low]      w=5 U+005B U+006C U+006F U+0077 U+005D
+  thinking.medium                [med]      w=5 U+005B U+006D U+0065 U+0064 U+005D
+  thinking.high                  [high]     w=6 U+005B U+0068 U+0069 U+0067 U+0068 U+005D
+  thinking.xhigh                 [xhi]      w=5 U+005B U+0078 U+0068 U+0069 U+005D
+  thinking.max                   [max]      w=5 U+005B U+006D U+0061 U+0078 U+005D
+  thinking.autoPending           [~]        w=3 U+005B U+007E U+005D
+
+-- checkbox.*
+  checkbox.checked               [x]        w=3 U+005B U+0078 U+005D
+  checkbox.unchecked             [ ]        w=3 U+005B U+0020 U+005D
+
+-- radio.*
+  radio.selected                 (o)        w=3 U+0028 U+006F U+0029
+  radio.unselected               ( )        w=3 U+0028 U+0020 U+0029
+
+-- format.*
+  format.bullet                  *          w=1 U+002A
+  format.dash                    -          w=1 U+002D
+  format.bracketLeft             [          w=1 U+005B
+  format.bracketRight            ]          w=1 U+005D
+
+-- md.*
+  md.quoteBorder                 |          w=1 U+007C
+  md.hrChar                      -          w=1 U+002D
+  md.bullet                      *          w=1 U+002A
+  md.colorSwatch                 []         w=2 U+005B U+005D
+
+-- advisor.*
+  advisor.rail                   |          w=1 U+007C
+
+-- skill.*
+  skill.rail                     |          w=1 U+007C
+
+-- lang.*
+  lang.default                   code       w=4 U+0063 U+006F U+0064 U+0065
+  lang.typescript                ts         w=2 U+0074 U+0073
+  lang.javascript                js         w=2 U+006A U+0073
+  lang.python                    py         w=2 U+0070 U+0079
+  lang.rust                      rs         w=2 U+0072 U+0073
+  lang.go                        go         w=2 U+0067 U+006F
+  lang.java                      java       w=4 U+006A U+0061 U+0076 U+0061
+  lang.c                         c          w=1 U+0063
+  lang.cpp                       cpp        w=3 U+0063 U+0070 U+0070
+  lang.csharp                    cs         w=2 U+0063 U+0073
+  lang.ruby                      rb         w=2 U+0072 U+0062
+  lang.julia                     jl         w=2 U+006A U+006C
+  lang.php                       php        w=3 U+0070 U+0068 U+0070
+  lang.swift                     swift      w=5 U+0073 U+0077 U+0069 U+0066 U+0074
+  lang.kotlin                    kt         w=2 U+006B U+0074
+  lang.shell                     sh         w=2 U+0073 U+0068
+  lang.html                      html       w=4 U+0068 U+0074 U+006D U+006C
+  lang.css                       css        w=3 U+0063 U+0073 U+0073
+  lang.json                      json       w=4 U+006A U+0073 U+006F U+006E
+  lang.yaml                      yaml       w=4 U+0079 U+0061 U+006D U+006C
+  lang.markdown                  md         w=2 U+006D U+0064
+  lang.sql                       sql        w=3 U+0073 U+0071 U+006C
+  lang.docker                    docker     w=6 U+0064 U+006F U+0063 U+006B U+0065 U+0072
+  lang.lua                       lua        w=3 U+006C U+0075 U+0061
+  lang.text                      txt        w=3 U+0074 U+0078 U+0074
+  lang.env                       env        w=3 U+0065 U+006E U+0076
+  lang.toml                      toml       w=4 U+0074 U+006F U+006D U+006C
+  lang.xml                       xml        w=3 U+0078 U+006D U+006C
+  lang.ini                       ini        w=3 U+0069 U+006E U+0069
+  lang.conf                      conf       w=4 U+0063 U+006F U+006E U+0066
+  lang.log                       log        w=3 U+006C U+006F U+0067
+  lang.csv                       csv        w=3 U+0063 U+0073 U+0076
+  lang.tsv                       tsv        w=3 U+0074 U+0073 U+0076
+  lang.image                     img        w=3 U+0069 U+006D U+0067
+  lang.pdf                       pdf        w=3 U+0070 U+0064 U+0066
+  lang.archive                   zip        w=3 U+007A U+0069 U+0070
+  lang.binary                    bin        w=3 U+0062 U+0069 U+006E
+
+-- chip.*
+  chip.image                     img        w=3 U+0069 U+006D U+0067
+  chip.video                     vid        w=3 U+0076 U+0069 U+0064
+  chip.paste                     txt        w=3 U+0074 U+0078 U+0074
+
+-- tab.*
+  tab.appearance                 [A]        w=3 U+005B U+0041 U+005D
+  tab.model                      [M]        w=3 U+005B U+004D U+005D
+  tab.interaction                [I]        w=3 U+005B U+0049 U+005D
+  tab.context                    [X]        w=3 U+005B U+0058 U+005D
+  tab.files                      [F]        w=3 U+005B U+0046 U+005D
+  tab.shell                      [S]        w=3 U+005B U+0053 U+005D
+  tab.tools                      [T]        w=3 U+005B U+0054 U+005D
+  tab.memory                     [Y]        w=3 U+005B U+0059 U+005D
+  tab.tasks                      [K]        w=3 U+005B U+004B U+005D
+  tab.providers                  [P]        w=3 U+005B U+0050 U+005D
+
+-- tool.*
+  tool.write                     +f         w=2 U+002B U+0066
+  tool.edit                      ~          w=1 U+007E
+  tool.bash                      $          w=1 U+0024
+  tool.ssh                       ssh        w=3 U+0073 U+0073 U+0068
+  tool.lsp                       lsp        w=3 U+006C U+0073 U+0070
+  tool.gh                        gh         w=2 U+0067 U+0068
+  tool.webSearch                 web        w=3 U+0077 U+0065 U+0062
+  tool.exa                       exa        w=3 U+0065 U+0078 U+0061
+  tool.browser                   [w]        w=3 U+005B U+0077 U+005D
+  tool.eval                      >_         w=2 U+003E U+005F
+  tool.debug                     dbg        w=3 U+0064 U+0062 U+0067
+  tool.mcp                       <>         w=2 U+003C U+003E
+  tool.job                       job        w=3 U+006A U+006F U+0062
+  tool.launch                    run        w=3 U+0072 U+0075 U+006E
+  tool.task                      >>>        w=3 U+003E U+003E U+003E
+  tool.todo                      [x]        w=3 U+005B U+0078 U+005D
+  tool.memory                    mem        w=3 U+006D U+0065 U+006D
+  tool.ask                       [?]        w=3 U+005B U+003F U+005D
+  tool.resolve                   [v]        w=3 U+005B U+0076 U+005D
+  tool.review                    rev        w=3 U+0072 U+0065 U+0076
+  tool.goal                      (o)        w=3 U+0028 U+006F U+0029
+  tool.irc                       #          w=1 U+0023
+  tool.delete                    rm         w=2 U+0072 U+006D
+  tool.move                      mv         w=2 U+006D U+0076
+
+-- key.*
+  key.ctrl                       Ctrl       w=4 U+0043 U+0074 U+0072 U+006C
+  key.ctrlMac                    Ctrl       w=4 U+0043 U+0074 U+0072 U+006C
+  key.shift                      Shift      w=5 U+0053 U+0068 U+0069 U+0066 U+0074
+  key.alt                        Alt        w=3 U+0041 U+006C U+0074
+  key.altMac                     Option     w=6 U+004F U+0070 U+0074 U+0069 U+006F U+006E
+  key.super                      Super      w=5 U+0053 U+0075 U+0070 U+0065 U+0072
+  key.superMac                   Cmd        w=3 U+0043 U+006D U+0064
+  key.joiner                     +          w=1 U+002B
+  key.enter                      Enter      w=5 U+0045 U+006E U+0074 U+0065 U+0072
+  key.esc                        Esc        w=3 U+0045 U+0073 U+0063
+  key.tab                        Tab        w=3 U+0054 U+0061 U+0062
+  key.backspace                  Backspace  w=9 U+0042 U+0061 U+0063 U+006B U+0073 U+0070 U+0061 U+0063 U+0065
+  key.delete                     Delete     w=6 U+0044 U+0065 U+006C U+0065 U+0074 U+0065
+  key.space                      Space      w=5 U+0053 U+0070 U+0061 U+0063 U+0065
+  key.up                         Up         w=2 U+0055 U+0070
+  key.down                       Down       w=4 U+0044 U+006F U+0077 U+006E
+  key.left                       Left       w=4 U+004C U+0065 U+0066 U+0074
+  key.right                      Right      w=5 U+0052 U+0069 U+0067 U+0068 U+0074
+
+-- spinner frames
+  status    | / - \
+  activity  - \ | /
+
+
+################ token hex: dark vs light vs dark-monokai (the user's configured dark theme) ################
+== Token hex across themes: dark, light, dark-monokai ==
+token                   dark                light               dark-monokai        
+accent                  ██ #febc38          ██ #5a8080          ██ #fd971f          
+success                 ██ #89d281          ██ #588458          ██ #a6e22e          
+error                   ██ #fc3a4b          ██ #aa5555          ██ #f92672          
+warning                 ██ #e4c00f          ██ #9a7326          ██ #e6db74          
+muted                   ██ #777d88          ██ #6c6c6c          ██ #999999          
+dim                     ██ #5f6673          ██ #767676          ██ #75715e          
+text                       (default)           (default)           (default)        
+border                  ██ #178fb9          ██ #547da7          ██ #66d9ef          
+borderAccent            ██ #0088fa          ██ #5a8080          ██ #f92672          
+borderMuted             ██ #3d424a          ██ #b0b0b0          ██ #49483e          
+assistantMessageText       (default)           (default)           (default)        
+userMessageText            (default)           (default)           (default)        
+customMessageText          (default)           (default)           (default)        
+customMessageLabel      ██ #b281d6          ██ #7e57c2          ██ #ae81ff          
+thinkingText            ██ #777d88          ██ #6c6c6c          ██ #75715e          
+toolTitle                  (default)           (default)        ██ #fd971f          
+toolOutput              ██ #777d88          ██ #6c6c6c          ██ #999999          
+toolDiffAdded           ██ #89d281          ██ #588458          ██ #a6e22e          
+toolDiffRemoved         ██ #fc3a4b          ██ #aa5555          ██ #f92672          
+toolDiffContext         ██ #777d88          ██ #6c6c6c          ██ #999999          
+mdHeading               ██ #febc38          ██ #9a7326          ██ #fd971f          
+mdLink                  ██ #0088fa          ██ #547da7          ██ #66d9ef          
+mdLinkUrl               ██ #5f6673          ██ #767676          ██ #75715e          
+mdCode                  ██ #e5c1ff          ██ #5a8080          ██ #ae81ff          
+mdCodeBlock             ██ #9CDCFE          ██ #588458          ██ #f8f8f2          
+mdCodeBlockBorder       ██ #777d88          ██ #6c6c6c          ██ #49483e          
+mdQuote                 ██ #777d88          ██ #6c6c6c          ██ #999999          
+mdQuoteBorder           ██ #3d424a          ██ #6c6c6c          ██ #49483e          
+mdHr                    ██ #3d424a          ██ #6c6c6c          ██ #49483e          
+mdListBullet            ██ #febc38          ██ #588458          ██ #fd971f          
+syntaxComment           ██ #6A9955          ██ #008000          ██ #75715e          
+syntaxKeyword           ██ #569CD6          ██ #0000FF          ██ #f92672          
+syntaxFunction          ██ #DCDCAA          ██ #795E26          ██ #a6e22e          
+syntaxVariable          ██ #9CDCFE          ██ #001080          ██ #66d9ef          
+syntaxString            ██ #CE9178          ██ #A31515          ██ #e6db74          
+syntaxNumber            ██ #B5CEA8          ██ #098658          ██ #ae81ff          
+syntaxType              ██ #4EC9B0          ██ #267F99          ██ #66d9ef          
+syntaxOperator          ██ #D4D4D4          ██ #000000          ██ #f92672          
+syntaxPunctuation       ██ #D4D4D4          ██ #000000          ██ #f8f8f2          
+thinkingOff             ██ #3d424a          ██ #b0b0b0          ██ #49483e          
+thinkingMinimal         ██ #5f6673          ██ #767676          ██ #75715e          
+thinkingLow             ██ #178fb9          ██ #547da7          ██ #66d9ef          
+thinkingMedium          ██ #0088fa          ██ #5a8080          ██ #ae81ff          
+thinkingHigh            ██ #b281d6          ██ #875f87          ██ #f92672          
+thinkingXhigh           ██ #e5c1ff          ██ #8b008b          ██ #fd971f          
+thinkingMax                (absent)            (absent)            (absent)         
+bashMode                ██ #0088fa          ██ #588458          ██ #a6e22e          
+pythonMode              ██ #e4c00f          ██ #9a7326          ██ #f0c040          
+statusLineSep           ██ #808080          ██ #808080          ██ #49483e          
+statusLineModel         ██ #d787af          ██ #875f87          ██ #ae81ff          
+statusLinePath          ██ #00afaf          ██ #005f87          ██ #66d9ef          
+statusLineGitClean      ██ #5faf5f          ██ #005f00          ██ #a6e22e          
+statusLineGitDirty      ██ #d7af5f          ██ #af5f00          ██ #fd971f          
+statusLineContext       ██ #8787af          ██ #5f5f87          ██ #ae81ff          
+statusLineSpend         ██ #5fafaf          ██ #005f5f          ██ #e6db74          
+statusLineStaged        ██ #5faf00          ██ #008700          ██ #a6e22e          
+statusLineDirty         ██ #d7af00          ██ #af8700          ██ #fd971f          
+statusLineUntracked     ██ #00afff          ██ #0087af          ██ #66d9ef          
+statusLineOutput        ██ #ff5faf          ██ #af5faf          ██ #f92672          
+statusLineCost          ██ #ff5faf          ██ #af5faf          ██ #f92672          
+statusLineSubagents     ██ #febc38          ██ #5a8080          ██ #fd971f          
