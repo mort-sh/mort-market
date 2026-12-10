@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="170" viewBox="0 0 540 170" role="img" aria-label="zsh — mort-market">
+<rect width="540" height="170" rx="10" fill="#18181e"/>
+<path d="M0 10a10 10 0 0 1 10-10h520a10 10 0 0 1 10 10v24H0z" fill="#121212"/>
+<circle cx="20" cy="17" r="5.5" fill="#ff5f57"/><circle cx="38" cy="17" r="5.5" fill="#febc2e"/><circle cx="56" cy="17" r="5.5" fill="#28c840"/>
+<text x="270" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#8f97a5">zsh — mort-market</text>
+<g font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="14">
+<rect x="10" y="66" width="520" height="92" rx="4" fill="#291d1d"/>
+<text x="18" y="66" textLength="151.2" fill="#8f97a5">~/code/mort-market</text>
+<text x="177.6" y="66" textLength="8.4" fill="#febc38">$</text>
+<text x="194.4" y="66" textLength="176.4" fill="#d7dae0">scripts/check-pins.sh</text>
+<text x="18" y="86" textLength="92.4" fill="#d7dae0">check-pins:</text>
+<text x="118.8" y="86" textLength="184.8" fill="#d7dae0">omp-sidebar-extension:</text>
+<text x="312" y="86" textLength="58.8" fill="#d7dae0">catalog</text>
+<text x="379.2" y="86" textLength="25.2" fill="#d7dae0">sha</text>
+<text x="412.8" y="86" textLength="109.2" fill="#d7dae0">4db481ee41f6b</text>
+<text x="18" y="106" textLength="226.8" fill="#d7dae0">5a3002c79aaf2635db616e5b7b0</text>
+<text x="253.2" y="106" textLength="16.8" fill="#d7dae0">!=</text>
+<text x="278.4" y="106" textLength="75.6" fill="#d7dae0">submodule</text>
+<text x="362.4" y="106" textLength="159.6" fill="#d7dae0">plugins/omp-sidebar</text>
+<text x="18" y="126" textLength="84" fill="#d7dae0">-extension</text>
+<text x="110.4" y="126" textLength="16.8" fill="#d7dae0">at</text>
+<text x="135.6" y="126" textLength="336" fill="#d7dae0">1991b54e133d49c15f644b8570dc39733031df2a</text>
+<text x="18" y="146" textLength="92.4" fill="#d7dae0">check-pins:</text>
+<text x="118.8" y="146" textLength="8.4" fill="#d7dae0">1</text>
+<text x="135.6" y="146" textLength="84" fill="#d7dae0">problem(s)</text>
+</g>
+<rect x="0.5" y="0.5" width="539" height="169" rx="10" fill="none" stroke="#3d424a"/>
+</svg>
