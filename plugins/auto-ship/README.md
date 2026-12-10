@@ -1,16 +1,25 @@
 # auto-ship
 
-When a Claude Code session finishes **complete, verified work**, automatically:
+When a Claude Code or omp session finishes **complete, verified work**, automatically:
 
 1. Confirm the git identity is allowed (default: **`mort-sh`**)
 2. `git add -A`
-3. Commit via **`ai-fast /git-commit-staged`** (AI-generated message)
+3. Commit via the **`git-commit-staged`** command (AI-generated message)
 4. `git push`
 
-This is a **Claude Code Stop hook**, not a git client hook — it fires when the
-main agent is about to stop, which is the natural “feature is done” moment.
+It fires when the main agent stops — the natural “feature is done” moment —
+not from a git client hook:
+
+| Harness | Trigger |
+| ------- | ------- |
+| Claude Code | `Stop` hook (`hooks/hooks.json` → `hooks/ship-on-stop.sh`) |
+| omp | extension `agent_end` handler (`package.json` `omp.extensions` → `src/extension.ts`); skips subagents and non-final ends |
+
+Both call the same `scripts/ship.sh`.
 
 ## Install
+
+Claude Code:
 
 ```
 /plugin marketplace add mort-sh/mort-market
@@ -19,6 +28,13 @@ main agent is about to stop, which is the natural “feature is done” moment.
 ```
 
 Restart the Claude Code session so hooks load.
+
+omp:
+
+```bash
+omp plugin marketplace add mort-sh/mort-market
+omp plugin install auto-ship@mort-market
+```
 
 ## Identity gate
 
@@ -50,27 +66,40 @@ git config auto-ship.user "mort-sh,m0rt"
 | Completion classifier → `SHIP` | Stage → AI commit → push |
 | `AUTO_SHIP_FORCE=1` | Skip classifier; ship whenever dirty + identity ok |
 
-The classifier is a short haiku call over git status + transcript tail. Nested
-Claude runs use `--bare` and `AUTO_SHIP=0` so they cannot re-enter the hook.
+The classifier is one short, tool-less model call over git status + the
+transcript tail. Every nested run gets `AUTO_SHIP=0` and `AUTO_SHIP_ACTIVE=1`, so
+it can never re-enter auto-ship (Claude runs also use `--bare`; omp runs use
+`--no-extensions`).
+
+Nested model calls run on the harness that triggered the stop:
+
+| Harness | Classifier / message | Commit agent | Model |
+| ------- | -------------------- | ------------ | ----- |
+| Claude Code | `claude --print --bare` | `/git-commit-staged` via `--plugin-dir` | `haiku` |
+| omp | `omp -p --no-tools` | `omp -p --tools bash` with the command body as prompt | `AUTO_SHIP_OMP_MODEL` (default `@smol`) |
+
+`AUTO_SHIP_HARNESS=claude|omp` forces one; otherwise the hook or extension sets
+it, and standalone scripts use whichever CLI is on `PATH` (claude first).
+
+Under `omp -p` (no UI) the process exits without waiting for `agent_end`
+handlers, so the extension ships from a detached process; in the interactive
+TUI it runs inline and shows the outcome as a notification.
 
 If `identity-scrub` rewrites history and aborts the first push (exit 2), auto-ship
 retries once with `git push --force-with-lease`.
 
 ## Manual commit helper
 
-Slash command (also what the hook invokes):
-
-```
-/git-commit-staged
-```
+Command (also what auto-ship invokes): `/git-commit-staged` in Claude Code,
+`/auto-ship:git-commit-staged` in omp.
 
 Commits **already staged** files only — no `git add`, no push.
 
-Shell equivalent (foreground `ai-fast`):
+Shell equivalent:
 
 ```bash
-# From a checkout that has the plugin installed, or from this repo:
-./plugins/auto-ship/scripts/ai-fast-fg.sh /git-commit-staged
+# Agent path on the active harness:
+./plugins/auto-ship/scripts/ai-fast-fg.sh --command git-commit-staged
 
 # Or the script fallback (generates the message itself if the agent path fails):
 ./plugins/auto-ship/scripts/git-commit-staged.sh
@@ -87,17 +116,21 @@ git config auto-ship.enabled false
 ## Layout
 
 ```
-hooks/hooks.json           Stop → ship-on-stop.sh
-hooks/ship-on-stop.sh      gates + add + commit + push
-commands/git-commit-staged.md
-scripts/ai-fast-fg.sh      foreground haiku runner (hook-safe)
+hooks/hooks.json           Claude Stop → ship-on-stop.sh
+hooks/ship-on-stop.sh      Claude adapter: hook payload → scripts/ship.sh → systemMessage
+package.json               omp entry: omp.extensions → src/extension.ts
+src/extension.ts           omp adapter: agent_end → scripts/ship.sh → notification
+scripts/ship.sh            gates + classifier + add + commit + push (both harnesses)
+scripts/ai-fast-fg.sh      foreground headless agent run (claude or omp)
 scripts/git-commit-staged.sh
 scripts/lib.sh
+commands/git-commit-staged.md
+tests/run-tests.sh         offline tests (stubbed claude/omp)
 ```
 
 ## Requirements
 
-- `git`, `bash`, `python3`
-- `claude` CLI on `PATH` (for classifier + AI commit message)
+- `git`, `bash`
+- `python3` (Claude hook payload parsing)
+- `claude` or `omp` CLI on `PATH` (classifier + AI commit message)
 - `gh` optional (used to read GitHub login for the identity gate)
-- `rg` optional (speeds up transcript heuristics)

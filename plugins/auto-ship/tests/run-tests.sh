@@ -163,6 +163,102 @@ else
   echo "not ok - ship-on-stop logs disabled"
   FAIL=$((FAIL + 1))
 fi
+unset AUTO_SHIP AUTO_SHIP_FORCE
+
+# --- harness stubs: shadow claude and omp so nothing reaches a model ---
+# Each stub records the AUTO_SHIP_ACTIVE it saw; the classifier call answers
+# $STUB_DECISION, the commit-agent call commits the staged changes.
+mkdir -p "$tmpdir/stubs"
+cat >"$tmpdir/stubs/omp" <<'EOF'
+#!/usr/bin/env bash
+echo "omp active=${AUTO_SHIP_ACTIVE:-}" >> "$STUB_LOG"
+workdir="$PWD"; agent=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --cwd) workdir="$2"; shift 2 ;;
+    --tools) agent=1; shift 2 ;;
+    *) shift ;;
+  esac
+done
+if [[ "$agent" == "1" ]]; then
+  cd "$workdir" && git commit -qm "feat: stub omp commit"
+else
+  echo "$STUB_DECISION"
+fi
+EOF
+cat >"$tmpdir/stubs/claude" <<'EOF'
+#!/usr/bin/env bash
+echo "claude active=${AUTO_SHIP_ACTIVE:-}" >> "$STUB_LOG"
+if [[ "${*: -1}" == "/git-commit-staged" ]]; then
+  git commit -qm "feat: stub claude commit"
+else
+  echo "$STUB_DECISION"
+fi
+EOF
+chmod +x "$tmpdir/stubs/omp" "$tmpdir/stubs/claude"
+export PATH="$tmpdir/stubs:$PATH"
+export STUB_LOG="$tmpdir/stub.log"
+
+assert_eq "harness honours AUTO_SHIP_HARNESS=omp" "omp" "$(AUTO_SHIP_HARNESS=omp auto_ship_harness)"
+mkdir -p "$tmpdir/omp-only"
+ln -s "$tmpdir/stubs/omp" "$tmpdir/omp-only/omp"
+assert_eq "harness falls back to omp when claude is absent" "omp" \
+  "$(PATH="$tmpdir/omp-only:/usr/bin:/bin" auto_ship_harness)"
+
+# Fresh repo with a bare origin so pushes are observable.
+new_repo() {
+  rm -rf "$tmpdir/ship" "$tmpdir/origin.git"
+  git init -q --bare "$tmpdir/origin.git"
+  git init -q "$tmpdir/ship"
+  git -C "$tmpdir/ship" config user.name "mort-sh"
+  git -C "$tmpdir/ship" config user.email "m@example.com"
+  git -C "$tmpdir/ship" remote add origin "$tmpdir/origin.git"
+  echo base > "$tmpdir/ship/a.txt"
+  git -C "$tmpdir/ship" add a.txt
+  git -C "$tmpdir/ship" commit -qm init
+  echo change >> "$tmpdir/ship/a.txt"
+  : > "$STUB_LOG"
+}
+origin_subject() { git -C "$tmpdir/origin.git" log -1 --format=%s 2>/dev/null || true; }
+
+# omp: classifier SHIP → stage, agent commit, push
+new_repo
+export STUB_DECISION=SHIP
+out="$(bash "${ROOT}/scripts/ship.sh" --harness omp --cwd "$tmpdir/ship" 2>/dev/null)"
+assert_eq "omp ship pushes the agent's commit" "feat: stub omp commit" "$(origin_subject)"
+assert_eq "omp ship reports the push" "auto-ship: committed and pushed to origin/$(git -C "$tmpdir/ship" branch --show-current)" "$out"
+assert_eq "omp nested calls all run with AUTO_SHIP_ACTIVE=1" "0" "$(grep -vcx 'omp active=1' "$STUB_LOG" || true)"
+assert_eq "omp never fell through to claude" "0" "$(grep -c '^claude' "$STUB_LOG" || true)"
+
+# omp: classifier SKIP → nothing committed
+new_repo
+export STUB_DECISION=SKIP
+bash "${ROOT}/scripts/ship.sh" --harness omp --cwd "$tmpdir/ship" >/dev/null 2>&1
+assert_eq "omp SKIP leaves the change uncommitted" "init" "$(git -C "$tmpdir/ship" log -1 --format=%s)"
+assert_rc "omp SKIP leaves the tree dirty" 0 bash -c "cd '$tmpdir/ship' && [[ -n \"\$(git status --porcelain)\" ]]"
+
+# Re-entrant run (a nested agent's own stop) never ships
+new_repo
+export STUB_DECISION=SHIP
+AUTO_SHIP_ACTIVE=1 bash "${ROOT}/scripts/ship.sh" --harness omp --cwd "$tmpdir/ship" >/dev/null 2>"$tmpdir/reentry.err"
+assert_eq "re-entrant run does not commit" "init" "$(git -C "$tmpdir/ship" log -1 --format=%s)"
+assert_eq "re-entrant run makes no model call" "" "$(cat "$STUB_LOG")"
+
+# Claude Stop hook: payload cwd → ship via claude → systemMessage outcome
+new_repo
+export STUB_DECISION=SHIP
+out="$(printf '%s' '{"cwd":"'"$tmpdir/ship"'","transcript_path":""}' | bash "${ROOT}/hooks/ship-on-stop.sh" 2>/dev/null)"
+assert_eq "claude hook pushes the agent's commit" "feat: stub claude commit" "$(origin_subject)"
+assert_eq "claude hook emits the outcome as systemMessage" \
+  '{"systemMessage":"auto-ship: committed and pushed to origin/'"$(git -C "$tmpdir/ship" branch --show-current)"'","suppressOutput":false}' "$out"
+assert_eq "claude nested calls all run with AUTO_SHIP_ACTIVE=1" "0" "$(grep -vcx 'claude active=1' "$STUB_LOG" || true)"
+
+# Agent path unavailable → script fallback still commits with a generated message
+new_repo
+export STUB_DECISION="fix: generated message"
+git -C "$tmpdir/ship" add -A
+(cd "$tmpdir/ship" && GIT_COMMIT_STAGED_FORCE_SCRIPT=1 AUTO_SHIP_HARNESS=omp bash "${ROOT}/scripts/git-commit-staged.sh" >/dev/null 2>&1)
+assert_eq "script fallback commits with the model's message" "fix: generated message" "$(git -C "$tmpdir/ship" log -1 --format=%s)"
 
 echo
 echo "passed: $PASS  failed: $FAIL"

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Commit already-staged changes with an AI-generated message.
 # Does not run git add. Does not push.
-# Prefer invoking via:  ai-fast-fg.sh /git-commit-staged
-# This script is the reliable, non-agent fallback.
+# Tries the agent path first (commands/git-commit-staged.md on the active harness,
+# claude or omp), then falls back to generating the message itself.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -19,9 +19,9 @@ if git diff --cached --quiet 2>/dev/null; then
   exit 1
 fi
 
-# Prefer the slash-command path (Claude agent with the command prompt).
-if [[ "${GIT_COMMIT_STAGED_FORCE_SCRIPT:-0}" != "1" ]] && command -v claude >/dev/null 2>&1; then
-  if "${ROOT}/scripts/ai-fast-fg.sh" "/git-commit-staged"; then
+# Prefer the agent path (the git-commit-staged command prompt on claude or omp).
+if [[ "${GIT_COMMIT_STAGED_FORCE_SCRIPT:-0}" != "1" ]] && [[ -n "$(auto_ship_harness)" ]]; then
+  if "${ROOT}/scripts/ai-fast-fg.sh" --command git-commit-staged; then
     # Confirm a commit landed
     if ! git diff --cached --quiet 2>/dev/null; then
       echo "git-commit-staged: agent returned ok but index still staged; falling back to script commit" >&2
@@ -29,7 +29,7 @@ if [[ "${GIT_COMMIT_STAGED_FORCE_SCRIPT:-0}" != "1" ]] && command -v claude >/de
       exit 0
     fi
   else
-    echo "git-commit-staged: /git-commit-staged agent path failed; falling back to script commit" >&2
+    echo "git-commit-staged: git-commit-staged agent path failed; falling back to script commit" >&2
   fi
 fi
 
@@ -60,18 +60,9 @@ ${diff}
 EOF
 )
 
-msg=""
-if command -v claude >/dev/null 2>&1; then
-  msg="$(
-    claude --print --bare --no-session-persistence \
-      --permission-mode bypassPermissions \
-      --model haiku --effort low --fallback-model haiku \
-      --no-chrome \
-      "$prompt" 2>/dev/null | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'
-  )" || true
-fi
+msg="$(auto_ship_ask "$prompt" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')" || true
 
-# Last-resort message if Claude is unavailable
+# Last-resort message if no harness is available or the call failed
 if [[ -z "$msg" ]]; then
   msg="chore: ship staged changes"
 fi

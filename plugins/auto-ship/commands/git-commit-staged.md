@@ -10,10 +10,14 @@ Create **one** git commit from files that are **already staged**.
 
 ## Context
 
-- Git status: !`git status --short`
-- Staged stat: !`git diff --cached --stat`
-- Staged diff: !`git diff --cached`
-- Recent commits: !`git log --oneline -10`
+Run these commands first and read their output before drafting anything:
+
+```bash
+git status --short
+git diff --cached --stat
+git diff --cached
+git log --oneline -10
+```
 
 ## Rules
 

@@ -65,6 +65,48 @@ auto_ship_has_changes() {
   return 1
 }
 
+# Harness that runs nested headless model calls: "claude" or "omp".
+# AUTO_SHIP_HARNESS wins (the omp extension sets omp, the Claude hook sets claude);
+# otherwise the first CLI found on PATH. Prints nothing when neither is installed.
+auto_ship_harness() {
+  case "${AUTO_SHIP_HARNESS:-}" in
+    claude|omp) printf '%s' "$AUTO_SHIP_HARNESS"; return 0 ;;
+  esac
+  if command -v claude >/dev/null 2>&1; then
+    printf 'claude'
+  elif command -v omp >/dev/null 2>&1; then
+    printf 'omp'
+  fi
+}
+
+# Model for nested omp runs; "@smol" is omp's configured fast-model role.
+auto_ship_omp_model() {
+  printf '%s' "${AUTO_SHIP_OMP_MODEL:-@smol}"
+}
+
+# One-shot, tool-less model call on the active harness; prints the reply.
+# The nested run carries AUTO_SHIP=0 / AUTO_SHIP_ACTIVE=1 so it can never re-enter auto-ship.
+auto_ship_ask() {
+  local prompt="$1"
+  case "$(auto_ship_harness)" in
+    claude)
+      AUTO_SHIP=0 AUTO_SHIP_ACTIVE=1 \
+        claude --print --bare --no-session-persistence \
+          --permission-mode bypassPermissions \
+          --model haiku --effort low --fallback-model haiku \
+          --no-chrome \
+          "$prompt" 2>/dev/null
+      ;;
+    omp)
+      AUTO_SHIP=0 AUTO_SHIP_ACTIVE=1 \
+        omp -p --no-session --no-tools --no-extensions --no-skills --no-rules --no-context-files \
+          --model "$(auto_ship_omp_model)" --thinking low \
+          "$prompt" 2>/dev/null
+      ;;
+    *) return 1 ;;
+  esac
+}
+
 # Emit a JSON systemMessage for Claude (optional UX).
 auto_ship_system_message() {
   local msg="$1"
