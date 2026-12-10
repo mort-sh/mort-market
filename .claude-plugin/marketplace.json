@@ -39,7 +39,7 @@
       "name": "yeet-A-grok",
       "source": "./plugins/yeet-A-grok",
       "displayName": "Yeet A-Grok",
-      "description": "Yeet tasks from Claude Code to the Grok Build CLI through a standardized headless-run API: single runs, parallel agent fan-out, session resume, and structured JSON result envelopes.",
+      "description": "Yeet tasks from your coding agent (oh-my-pi or Claude Code) to the Grok Build CLI through a standardized headless-run API: single runs, parallel agent fan-out, session resume, and structured JSON result envelopes.",
       "version": "0.3.0",
       "author": {
         "name": "m0rt",
