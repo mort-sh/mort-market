@@ -65,8 +65,7 @@ If the task cannot be split into independent slices, run fewer agents and say wh
 
 `[session: <id>]`: use `resume --session <id>` instead of `run`.
 
-Runs that may exceed a few minutes: launch with `run_in_background: true` and a
-generous `--timeout`, then read the envelope from the completed task's output.
+Runs that may exceed a few minutes: run the script in the background from the shell (`... > "$out" &`, then `wait` on it) with a generous `--timeout`, and read the JSON envelope from the captured output file once it finishes. Use your harness's background-job facility only if it is equivalent.
 Parallel edit-mode agents on this repo: prefer `--worktree` per agent to keep
 concurrent edits isolated.
 

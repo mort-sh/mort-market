@@ -1,6 +1,6 @@
 ---
 name: delegating-to-grok
-description: This skill should be used when the user asks to "delegate to grok", "yeet to grok", "offload this to grok", "have grok do it", "run grok agents", "use grok imagine", invokes /yeet-A-grok, or wants a second AI coding harness to handle review, research, exploration, or bulk work in parallel with Claude. Covers writing task briefs, choosing permission modes, parallel fan-out, session resume, and integrating grok's results.
+description: This skill should be used when the user asks to "delegate to grok", "yeet to grok", "offload this to grok", "have grok do it", "run grok agents", "use grok imagine", invokes /yeet-A-grok, or wants a second AI coding harness to handle review, research, exploration, or bulk work in parallel with the host agent (oh-my-pi or Claude Code). Covers writing task briefs, choosing permission modes, parallel fan-out, session resume, and integrating grok's results.
 version: 0.2.0
 ---
 
@@ -9,7 +9,7 @@ version: 0.2.0
 ## Purpose
 
 Grok Build is a second autonomous coding harness. Delegating to it buys parallel
-capacity (grok works while Claude works), an independent second opinion, and
+capacity (grok works while the host agent works), an independent second opinion, and
 access to grok-only tooling (e.g. grok imagine, xAI models). The delegation API
 is one script:
 
@@ -32,8 +32,8 @@ audits, research and codebase exploration, bulk mechanical changes, asset
 generation, web scraping/collection, second implementations to compare against.
 
 Keep: anything needing conversation context grok cannot be given compactly,
-architectural decisions the user expects Claude to own, tasks touching secrets,
-and work mid-flight in Claude's own edits (two agents editing one file is a
+architectural decisions the user expects the host agent to own, tasks touching secrets,
+and work mid-flight in the host agent's own edits (two agents editing one file is a
 merge conflict factory).
 
 ## The task brief is everything
@@ -68,7 +68,7 @@ this only when raw output is required (e.g. with `--schema`).
 | Isolated edits / parallel editors | `--worktree <name>` per agent |
 
 Default timeout is 900 s. Estimate generously: a real review of a large test
-suite is 10–30 minutes, so raise `--timeout` and launch via background Bash
+suite is 10–30 minutes, so raise `--timeout` and launch in the background via shell `&` and `wait`
 rather than letting the wrapper kill honest work.
 
 ## Parallel fan-out

@@ -1,9 +1,14 @@
 # yeet-A-grok
 
-Yeet tasks from Claude Code to the [Grok Build CLI](https://x.ai) through a
-standardized headless-run API. Claude stays the orchestrator; grok becomes a
+Yeet tasks from your coding agent (oh-my-pi or Claude Code) to the [Grok Build CLI](https://x.ai) through a
+standardized headless-run API. The host agent stays the orchestrator; grok becomes a
 partner harness for review, research, bulk work, parallel agents, and grok-only
 tooling (xAI models, grok imagine, built-in web search).
+
+## Install
+
+Claude Code: `/plugin install yeet-A-grok@mort-market`
+oh-my-pi: `omp plugin marketplace add mort-sh/mort-market`, then `omp plugin install yeet-A-grok@mort-market`
 
 ## Usage
 
