@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/catalog.svg" alt="A shell running omp plugin marketplace add ./mort-market, which prints Added marketplace, then omp plugin discover listing five entries in cyan with their versions and descriptions: identity-scrub@1.0.0, omp-sidebar-extension@0.1.0, omp-worktrunk-extension@0.1.0, omp-software-factory@0.2.0 and omp-tui@0.1.0" width="809">
+  <img src="docs/images/catalog.svg" alt="A shell running omp plugin marketplace add mort-sh/mort-market, which prints Added marketplace, then omp plugin discover listing five entries in cyan with their versions and descriptions: identity-scrub@1.0.0, omp-sidebar-extension@0.1.0, omp-worktrunk-extension@0.1.0, omp-software-factory@0.2.0 and omp-tui@0.1.0" width="809">
 </p>
 
 This is a catalog, not an application: there is nothing to build or run. omp reads `.omp-plugin/marketplace.json`,
@@ -193,10 +193,12 @@ tree in place, where the submodules are checked out, and hides the empty-submodu
 
 The pictures in this README are not hand-drawn: `scripts/screenshots.ts` builds a fixture copy of this repository's
 tracked files (with the submodules left empty, as a clone has them), runs the installed omp CLI and
-`scripts/check-pins.sh` on it with an isolated `HOME` and colour forced on, and converts their output to SVG. The
-script itself draws only the window frame, the shell prompt lines (`~/code $ <command>`,
-`~/code/mort-market $ <command>`) and the error background behind the check-pins failure. Nothing reads the wall
-clock or the network, so two runs give identical files.
+`scripts/check-pins.sh` on it with an isolated `HOME` and colour forced on, and converts their output to SVG. `omp
+plugin marketplace add mort-sh/mort-market` runs for real, but a `git` wrapper first on `PATH` rewrites the GitHub
+URL omp clones to a bare clone of that fixture, so the picture shows this working tree rather than what is pushed.
+The script itself draws only the window frame, the shell prompt lines (`~/code $ <command>`, `~/code/mort-market $
+<command>`) and the error background behind the check-pins failure. Nothing reads the wall clock or the network, so
+two runs give identical files.
 
 Contributor and agent guidelines are in [CLAUDE.md](CLAUDE.md).
 

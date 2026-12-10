@@ -4,10 +4,12 @@
 //
 // Every picture comes from the real product: the script builds a fixture copy of this repository's tracked files (with
 // the submodules left empty, as a clone has them), runs the installed omp CLI and scripts/check-pins.sh on it with an
-// isolated HOME and colour forced on, and converts their output to SVG. The script itself draws only the window
+// isolated HOME and colour forced on, and converts their output to SVG. `omp plugin marketplace add mort-sh/mort-market`
+// runs for real, but a `git` wrapper first on PATH rewrites the GitHub URL omp clones to a bare clone of the fixture, so
+// the clone it makes holds this working tree instead of what is pushed. The script itself draws only the window
 // frame, the shell prompt lines (`~/code $ <command>`, `~/code/mort-market $ <command>`) and the error background behind the check-pins failure.
 // Nothing reads the wall clock or the network, so two runs give identical files.
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import {
@@ -59,13 +61,16 @@ const OMP_TUI_SKILLS = [
 
 const ROOT = mkdtempSync(join(tmpdir(), "mort-market-shots-"));
 const FIXTURE = join(ROOT, "mort-market");
+const BIN = join(ROOT, "bin");
+const REAL_GIT = Bun.which("git");
+check(REAL_GIT, "git not on PATH");
 
 /** A run with no trace of this machine: isolated HOME, no git config, fixed locale and terminal, colour on. */
 function run(argv: string[], cwd: string, cols = FULL_COLUMNS): { out: string; code: number } {
 	const proc = Bun.spawnSync(argv, {
 		cwd,
 		env: {
-			PATH: process.env.PATH ?? "",
+			PATH: `${BIN}:${process.env.PATH ?? ""}`,
 			HOME: join(ROOT, "home"),
 			TZ: "UTC",
 			LANG: "C",
@@ -105,6 +110,15 @@ function fixture(): void {
 	}
 	run(["git", "add", "-A"], FIXTURE);
 	run(["git", "commit", "-q", "-m", "fixture"], FIXTURE);
+	run(["git", "clone", "-q", "--bare", FIXTURE, join(ROOT, "mort-market.git")], ROOT);
+	// omp clones GitHub `owner/repo` sources over https; point that URL at the bare fixture clone instead.
+	mkdirSync(BIN);
+	const wrapper = join(BIN, "git");
+	writeFileSync(
+		wrapper,
+		`#!/bin/sh\nfor a; do shift; case "$a" in https://github.com/mort-sh/mort-market|https://github.com/mort-sh/mort-market.git) a="file://${ROOT}/mort-market.git";; esac; set -- "$@" "$a"; done\nexec ${REAL_GIT} "$@"\n`,
+	);
+	chmodSync(wrapper, 0o755);
 }
 
 // ---------------------------------------------------------------------------------------------- chrome
@@ -141,8 +155,8 @@ const omp = (...args: string[]): string => {
 type Shot = { grid: Grid; panels?: Panel[] };
 
 function hero(): Shot {
-	const added = output(omp("plugin", "marketplace", "add", "./mort-market"));
-	once(added, "Added marketplace: ./mort-market");
+	const added = output(omp("plugin", "marketplace", "add", "mort-sh/mort-market"));
+	once(added, "Added marketplace: mort-sh/mort-market");
 	const listed = output(omp("plugin", "discover"));
 	once(listed, "Available Plugins:");
 	for (const p of CATALOG.plugins) {
@@ -151,7 +165,7 @@ function hero(): Shot {
 	}
 	return {
 		grid: [
-			...stack(promptLine("omp plugin marketplace add ./mort-market"), added),
+			...stack(promptLine("omp plugin marketplace add mort-sh/mort-market"), added),
 			...emptyGrid(FULL_COLUMNS, 1),
 			...promptLine("omp plugin discover"),
 			...listed,
