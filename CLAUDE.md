@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A plugin and skills marketplace for [oh-my-pi (omp)](https://omp.sh) first, and for [Claude Code](https://code.claude.com/docs/en/plugin-marketplaces) second. It is a catalog, not an application: no build, no dependency manifest at the root. The "source" is JSON manifests, `SKILL.md` files, shell payloads, and one small omp extension (`plugins/auto-ship/src/extension.ts`).
+A plugin and skills marketplace for [oh-my-pi (omp)](https://omp.sh) first, and for [Claude Code](https://code.claude.com/docs/en/plugin-marketplaces) second. It is a catalog, not an application: no build, no dependency manifest at the root. The "source" is JSON manifests, `SKILL.md` files,, and shell payloads.
 
 Layout:
 
 - `.omp-plugin/marketplace.json` — the omp catalog (omp reads it before `.claude-plugin/`). Lists every plugin and the `omp-tui` skills bundle.
-- `.claude-plugin/marketplace.json` — the Claude Code catalog. Lists only harness-portable entries that work under Claude Code too: `identity-scrub`, `yeet-A-grok`, `auto-ship`. The omp extensions and the omp-only `omp-tui` skills bundle are not listed.
+- `.claude-plugin/marketplace.json` — the Claude Code catalog. Lists only harness-portable entries that work under Claude Code too: `identity-scrub`. The omp extensions and the omp-only `omp-tui` skills bundle are not listed.
 - `plugins/<name>/` — in-repo plugins, each with `.claude-plugin/plugin.json` (omp reads it too, for skill/command paths and version).
 - `plugins/omp-sidebar-extension`, `plugins/omp-worktrunk-extension`, `plugins/omp-software-factory` — git submodules of the extension repos. The software-factory repo is itself a marketplace; its plugin lives at `plugins/omp-software-factory/plugins/omp-software-factory`.
 - `skills/omp-tui/<skill>/SKILL.md` — standalone skills, shipped as the `omp-tui` bundle.
@@ -46,11 +46,10 @@ Required before every commit:
 ```bash
 scripts/check-pins.sh                               # catalog shas match submodules; root stays clean
 claude plugin validate ./plugins/<name> --strict    # each Claude plugin you touched
-bash plugins/auto-ship/tests/run-tests.sh           # when auto-ship changed (offline, stubbed CLIs)
 bun scripts/screenshots.ts --check                  # README pictures still match omp's and check-pins' output
 ```
 
-`--strict` promotes unrecognized-field warnings to errors; unrecognized fields otherwise load fine at runtime, so without it a typo'd key passes silently. Known exception: `yeet-A-grok` (and `claude plugin validate ./ --strict` on the marketplace) fails `--strict` only on the warning that the name is not kebab-case. The name predates the rule and is kept; any *other* warning is a real failure.
+`--strict` promotes unrecognized-field warnings to errors; unrecognized fields otherwise load fine at runtime, so without it a typo'd key passes silently.
 
 Claude catalog end to end — the only way to confirm `.claude-plugin/marketplace.json` parses *and* every `source` resolves:
 
@@ -62,7 +61,7 @@ claude plugin uninstall <name>@mort-market --scope local
 claude plugin marketplace remove mort-market --scope local
 ```
 
-`--scope local` confines the registration to this directory; the JSON it leaves in `.claude/settings.local.json` is gitignored. Run test sessions with `AUTO_SHIP=0` while `auto-ship` is installed here, or its Stop hook will commit and push your work.
+`--scope local` confines the registration to this directory; the JSON it leaves in `.claude/settings.local.json` is gitignored.
 
 omp catalog end to end. Test from a **real clone with an isolated `HOME`**: `omp plugin marketplace add ./` reads the working tree in place, where submodules are checked out, so it hides the empty-submodule failure and leaves your real `~/.omp` modified. After pushing:
 
@@ -84,7 +83,7 @@ omp only accepts `https://`, `git@`, `ssh://`, GitHub `owner/repo`, or local pat
 
 This is why `identity-scrub`'s git hooks live at `plugins/identity-scrub/githooks/` rather than at the repo root. The repo installs its own hooks from that path — one copy, no drift.
 
-**Claude hooks do not run under omp.** omp ignores `hooks/hooks.json`; the omp equivalent of a Stop hook is an extension (`package.json` → `"omp": {"extensions": [...]}`) handling `agent_end` (skip when `event.willContinue`). `auto-ship` ships both: `hooks/hooks.json` for Claude, `src/extension.ts` for omp, sharing `scripts/ship.sh`. omp also does not execute Claude's `` !`cmd` `` inline-shell lines in commands, so commands spell out the commands to run instead.
+**Claude hooks do not run under omp.** omp ignores `hooks/hooks.json`; the omp equivalent of a Stop hook is an extension (`package.json` → `"omp": {"extensions": [...]}`) handling `agent_end` (skip when `event.willContinue`). omp also does not execute Claude's `` !`cmd` `` inline-shell lines in commands, so commands spell out the commands to run instead.
 
 **Versions gate updates.** A plugin pinned to a `version` string only reaches users when that string changes. `version` in `plugin.json` (or the extension's `package.json`) wins over the catalog entry, but all are set here — keep `plugin.json`, `package.json`, **both** catalogs in sync, and bump on every user-visible change.
 

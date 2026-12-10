@@ -172,10 +172,10 @@ function install(): Shot {
 }
 
 function skills(): Shot {
-	const command = "omp render-system | grep -E '^- (omp-tui|identity|deleg)' | cut -c1-80";
+	const command = "omp render-system | grep -E '^- (omp-tui|identity)' | cut -c1-80";
 	const { out } = run(["bash", "-c", command], ROOT);
 	const listed = output(out);
-	for (const name of [...OMP_TUI_SKILLS, "identity-scrub", "delegating-to-grok"]) once(listed, `- ${name}:`);
+	for (const name of [...OMP_TUI_SKILLS, "identity-scrub"]) once(listed, `- ${name}:`);
 	return { grid: stack(promptLine(command), listed) };
 }
 

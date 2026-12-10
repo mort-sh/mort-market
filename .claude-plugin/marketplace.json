@@ -34,63 +34,6 @@
         "pre-push",
         "identity"
       ]
-    },
-    {
-      "name": "yeet-A-grok",
-      "source": "./plugins/yeet-A-grok",
-      "displayName": "Yeet A-Grok",
-      "description": "Yeet tasks from your coding agent (oh-my-pi or Claude Code) to the Grok Build CLI through a standardized headless-run API: single runs, parallel agent fan-out, session resume, and structured JSON result envelopes.",
-      "version": "0.3.0",
-      "author": {
-        "name": "m0rt",
-        "email": "mort@paradox.zone"
-      },
-      "homepage": "https://github.com/mort-sh/mort-market/tree/main/plugins/yeet-A-grok",
-      "repository": "https://github.com/mort-sh/mort-market",
-      "license": "MIT",
-      "category": "workflow",
-      "keywords": [
-        "yeet",
-        "delegation",
-        "grok",
-        "orchestration",
-        "multi-agent",
-        "headless"
-      ],
-      "tags": [
-        "yeet",
-        "grok",
-        "orchestration",
-        "agents"
-      ]
-    },
-    {
-      "name": "auto-ship",
-      "source": "./plugins/auto-ship",
-      "displayName": "Auto Ship",
-      "description": "On Claude Code Stop (or omp agent_end): when work is complete and verified, stage all changes, AI-commit via git-commit-staged, and push — only for the allowed git username (default: mort-sh).",
-      "version": "0.2.0",
-      "author": {
-        "name": "m0rt",
-        "email": "mort@paradox.zone"
-      },
-      "homepage": "https://github.com/mort-sh/mort-market/tree/main/plugins/auto-ship",
-      "repository": "https://github.com/mort-sh/mort-market",
-      "license": "MIT",
-      "category": "git",
-      "keywords": [
-        "hooks",
-        "git",
-        "commit",
-        "push",
-        "auto-ship",
-        "stop"
-      ],
-      "tags": [
-        "hooks",
-        "git",
-        "automation"
-      ]
     }
   ]
 }
