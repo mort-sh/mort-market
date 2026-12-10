@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "mort-market",
+  "description": "m0rt's oh-my-pi (omp) plugins and skills — git hygiene, workflow tooling, omp extensions, and extension-UI skills.",
+  "owner": {
+    "name": "m0rt",
+    "email": "mort@paradox.zone"
+  },
+  "plugins": [
+    {
+      "name": "identity-scrub",
+      "source": "./plugins/identity-scrub",
+      "displayName": "Identity Scrub",
+      "description": "Git hooks that guarantee every commit in a repository's history carries an approved author and committer identity, rewriting the ones that don't.",
+      "version": "1.0.0",
+      "author": {
+        "name": "m0rt",
+        "email": "mort@paradox.zone"
+      },
+      "homepage": "https://github.com/mort-sh/mort-market/tree/main/plugins/identity-scrub",
+      "repository": "https://github.com/mort-sh/mort-market",
+      "license": "MIT",
+      "category": "git",
+      "keywords": [
+        "git",
+        "hooks",
+        "identity",
+        "privacy",
+        "history-rewrite"
+      ],
+      "tags": [
+        "git",
+        "hooks",
+        "pre-push",
+        "identity"
+      ]
+    },
+    {
+      "name": "yeet-A-grok",
+      "source": "./plugins/yeet-A-grok",
+      "displayName": "Yeet A-Grok",
+      "description": "Yeet tasks from Claude Code to the Grok Build CLI through a standardized headless-run API: single runs, parallel agent fan-out, session resume, and structured JSON result envelopes.",
+      "version": "0.3.0",
+      "author": {
+        "name": "m0rt",
+        "email": "mort@paradox.zone"
+      },
+      "homepage": "https://github.com/mort-sh/mort-market/tree/main/plugins/yeet-A-grok",
+      "repository": "https://github.com/mort-sh/mort-market",
+      "license": "MIT",
+      "category": "workflow",
+      "keywords": [
+        "yeet",
+        "delegation",
+        "grok",
+        "orchestration",
+        "multi-agent",
+        "headless"
+      ],
+      "tags": [
+        "yeet",
+        "grok",
+        "orchestration",
+        "agents"
+      ]
+    },
+    {
+      "name": "auto-ship",
+      "source": "./plugins/auto-ship",
+      "displayName": "Auto Ship",
+      "description": "On omp agent_end (or Claude Code Stop): when work is complete and verified, stage all changes, AI-commit via git-commit-staged, and push — only for the allowed git username (default: mort-sh).",
+      "version": "0.2.0",
+      "author": {
+        "name": "m0rt",
+        "email": "mort@paradox.zone"
+      },
+      "homepage": "https://github.com/mort-sh/mort-market/tree/main/plugins/auto-ship",
+      "repository": "https://github.com/mort-sh/mort-market",
+      "license": "MIT",
+      "category": "git",
+      "keywords": [
+        "hooks",
+        "git",
+        "commit",
+        "push",
+        "auto-ship",
+        "stop",
+        "omp"
+      ],
+      "tags": [
+        "hooks",
+        "git",
+        "automation"
+      ]
+    },
+    {
+      "name": "omp-sidebar-extension",
+      "source": {
+        "source": "github",
+        "repo": "mort-sh/omp-sidebar-extension",
+        "sha": "1991b54e133d49c15f644b8570dc39733031df2a"
+      },
+      "displayName": "omp File Tree Sidebar",
+      "description": "IDE-style file-tree sidebar for omp that follows what the agent reads and writes, in a terminal split pane (Windows Terminal, tmux, Zellij).",
+      "version": "0.1.0",
+      "author": {
+        "name": "m0rt",
+        "email": "mort@paradox.zone"
+      },
+      "homepage": "https://github.com/mort-sh/omp-sidebar-extension",
+      "repository": "https://github.com/mort-sh/omp-sidebar-extension",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "omp",
+        "extension",
+        "sidebar",
+        "filetree",
+        "tui"
+      ],
+      "tags": [
+        "omp",
+        "extension"
+      ]
+    },
+    {
+      "name": "omp-worktrunk-extension",
+      "source": {
+        "source": "github",
+        "repo": "mort-sh/omp-worktrunk-extension",
+        "sha": "bcf973323b56ba7c784159c0cf61b4228e66db1e"
+      },
+      "displayName": "omp Worktrunk",
+      "description": "Worktrunk (wt / git-wt) git-worktree management inside omp: switch, create, diff, prune, and run hooks for worktrees from a session, with a worktree picker.",
+      "version": "0.1.0",
+      "author": {
+        "name": "m0rt",
+        "email": "mort@paradox.zone"
+      },
+      "homepage": "https://github.com/mort-sh/omp-worktrunk-extension",
+      "repository": "https://github.com/mort-sh/omp-worktrunk-extension",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "omp",
+        "extension",
+        "worktrunk",
+        "git",
+        "worktree"
+      ],
+      "tags": [
+        "omp",
+        "extension"
+      ]
+    },
+    {
+      "name": "omp-software-factory",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mort-sh/omp-software-factory.git",
+        "path": "plugins/omp-software-factory",
+        "ref": "main",
+        "sha": "b9f1c543ff8003e946e1a84bcf76e44881c4cd8d"
+      },
+      "displayName": "omp Software Factory",
+      "description": "Beads-driven workflow for omp: claim before you edit, close when done. Three enforcement levels (off / nudge / strict), switchable from the TUI.",
+      "version": "0.2.0",
+      "author": {
+        "name": "m0rt",
+        "email": "mort@paradox.zone"
+      },
+      "homepage": "https://github.com/mort-sh/omp-software-factory",
+      "repository": "https://github.com/mort-sh/omp-software-factory",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "omp",
+        "extension",
+        "beads",
+        "bd",
+        "workflow",
+        "tasks"
+      ],
+      "tags": [
+        "omp",
+        "extension"
+      ]
+    },
+    {
+      "name": "omp-tui",
+      "source": "./",
+      "skills": [
+        "./skills/omp-tui"
+      ],
+      "displayName": "omp TUI skills",
+      "description": "Skills for building native-looking oh-my-pi (omp) extension UI: components, chrome, overlays, interactive input, theming, tool rendering, previews, and copy-ready recipes.",
+      "version": "0.1.0",
+      "author": {
+        "name": "m0rt",
+        "email": "mort@paradox.zone"
+      },
+      "homepage": "https://github.com/mort-sh/mort-market/tree/main/skills/omp-tui",
+      "repository": "https://github.com/mort-sh/mort-market",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "omp",
+        "oh-my-pi",
+        "tui",
+        "extensions",
+        "skills"
+      ],
+      "tags": [
+        "omp",
+        "tui",
+        "skills"
+      ]
+    }
+  ]
+}

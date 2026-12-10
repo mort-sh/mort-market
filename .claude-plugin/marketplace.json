@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "mort-market",
-  "description": "m0rt's Claude Code plugins — git hygiene and workflow tooling.",
+  "description": "m0rt's Claude Code plugins — git hygiene and workflow tooling. oh-my-pi (omp) users: the same repo also serves the omp catalog (plugins, extensions, and skills) in .omp-plugin/marketplace.json.",
   "owner": {
     "name": "m0rt",
     "email": "mort@paradox.zone"
@@ -21,15 +21,26 @@
       "repository": "https://github.com/mort-sh/mort-market",
       "license": "MIT",
       "category": "git",
-      "keywords": ["git", "hooks", "identity", "privacy", "history-rewrite"],
-      "tags": ["git", "hooks", "pre-push", "identity"]
+      "keywords": [
+        "git",
+        "hooks",
+        "identity",
+        "privacy",
+        "history-rewrite"
+      ],
+      "tags": [
+        "git",
+        "hooks",
+        "pre-push",
+        "identity"
+      ]
     },
     {
       "name": "yeet-A-grok",
       "source": "./plugins/yeet-A-grok",
       "displayName": "Yeet A-Grok",
       "description": "Yeet tasks from Claude Code to the Grok Build CLI through a standardized headless-run API: single runs, parallel agent fan-out, session resume, and structured JSON result envelopes.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": {
         "name": "m0rt",
         "email": "mort@paradox.zone"
@@ -38,15 +49,27 @@
       "repository": "https://github.com/mort-sh/mort-market",
       "license": "MIT",
       "category": "workflow",
-      "keywords": ["yeet", "delegation", "grok", "orchestration", "multi-agent", "headless"],
-      "tags": ["yeet", "grok", "orchestration", "agents"]
+      "keywords": [
+        "yeet",
+        "delegation",
+        "grok",
+        "orchestration",
+        "multi-agent",
+        "headless"
+      ],
+      "tags": [
+        "yeet",
+        "grok",
+        "orchestration",
+        "agents"
+      ]
     },
     {
       "name": "auto-ship",
       "source": "./plugins/auto-ship",
       "displayName": "Auto Ship",
-      "description": "On Claude Code Stop: when work is complete and verified, stage all changes, AI-commit via /git-commit-staged, and push — only for the allowed git username (default: mort-sh).",
-      "version": "0.1.0",
+      "description": "On Claude Code Stop (or omp agent_end): when work is complete and verified, stage all changes, AI-commit via git-commit-staged, and push — only for the allowed git username (default: mort-sh).",
+      "version": "0.2.0",
       "author": {
         "name": "m0rt",
         "email": "mort@paradox.zone"
@@ -55,8 +78,19 @@
       "repository": "https://github.com/mort-sh/mort-market",
       "license": "MIT",
       "category": "git",
-      "keywords": ["hooks", "git", "commit", "push", "auto-ship", "stop"],
-      "tags": ["hooks", "git", "automation"]
+      "keywords": [
+        "hooks",
+        "git",
+        "commit",
+        "push",
+        "auto-ship",
+        "stop"
+      ],
+      "tags": [
+        "hooks",
+        "git",
+        "automation"
+      ]
     }
   ]
 }
