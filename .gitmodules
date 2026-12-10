@@ -1,0 +1,12 @@
+[submodule "plugins/omp-sidebar-extension"]
+	path = plugins/omp-sidebar-extension
+	url = https://github.com/mort-sh/omp-sidebar-extension
+	branch = main
+[submodule "plugins/omp-worktrunk-extension"]
+	path = plugins/omp-worktrunk-extension
+	url = https://github.com/mort-sh/omp-worktrunk-extension
+	branch = main
+[submodule "plugins/omp-software-factory"]
+	path = plugins/omp-software-factory
+	url = https://github.com/mort-sh/omp-software-factory
+	branch = main
