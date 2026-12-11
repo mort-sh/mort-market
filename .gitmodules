@@ -10,3 +10,7 @@
 	path = plugins/omp-software-factory
 	url = https://github.com/mort-sh/omp-software-factory
 	branch = main
+[submodule "plugins/omp-portkey-integration"]
+	path = plugins/omp-portkey-integration
+	url = https://github.com/mort-sh/omp-portkey-integration
+	branch = main

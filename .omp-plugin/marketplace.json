@@ -129,6 +129,36 @@
       ]
     },
     {
+      "name": "omp-portkey-integration",
+      "source": {
+        "source": "github",
+        "repo": "mort-sh/omp-portkey-integration",
+        "sha": "b83ff4fbf061ab62bfb2a63088fcc221be934400"
+      },
+      "displayName": "omp Portkey Integration",
+      "description": "Portkey's per-model prices for models reached through a Portkey AI gateway in omp, so recorded costs, /stats and model lists show what each request costs.",
+      "version": "0.1.0",
+      "author": {
+        "name": "m0rt",
+        "email": "mort@paradox.zone"
+      },
+      "homepage": "https://github.com/mort-sh/omp-portkey-integration",
+      "repository": "https://github.com/mort-sh/omp-portkey-integration",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "omp",
+        "extension",
+        "portkey",
+        "pricing",
+        "cost"
+      ],
+      "tags": [
+        "omp",
+        "extension"
+      ]
+    },
+    {
       "name": "omp-tui",
       "source": "./",
       "skills": [

@@ -11,7 +11,7 @@ Layout:
 - `.omp-plugin/marketplace.json` — the omp catalog (omp reads it before `.claude-plugin/`). Lists every plugin and the `omp-tui` skills bundle.
 - `.claude-plugin/marketplace.json` — the Claude Code catalog. Lists only harness-portable entries that work under Claude Code too: `identity-scrub`. The omp extensions and the omp-only `omp-tui` skills bundle are not listed.
 - `plugins/<name>/` — in-repo plugins, each with `.claude-plugin/plugin.json` (omp reads it too, for skill/command paths and version).
-- `plugins/omp-sidebar-extension`, `plugins/omp-worktrunk-extension`, `plugins/omp-software-factory` — git submodules of the extension repos. The software-factory repo is itself a marketplace; its plugin lives at `plugins/omp-software-factory/plugins/omp-software-factory`.
+- `plugins/omp-sidebar-extension`, `plugins/omp-worktrunk-extension`, `plugins/omp-software-factory`, `plugins/omp-portkey-integration` — git submodules of the extension repos. `omp-portkey-integration` is bumped from its own repo by `bun run release-market` (catalog `sha`/`version`, submodule, README pin row, pictures). The software-factory repo is itself a marketplace; its plugin lives at `plugins/omp-software-factory/plugins/omp-software-factory`.
 - `skills/omp-tui/<skill>/SKILL.md` — standalone skills, shipped as the `omp-tui` bundle.
 - `scripts/check-pins.sh`, `scripts/screenshots.ts`, `scripts/term-svg.ts` — repo tooling (not plugin payloads).
 - `docs/images/` — generated README pictures (do not edit by hand).

@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/catalog.svg" alt="A shell running omp plugin marketplace add mort-sh/mort-market, which prints Added marketplace, then omp plugin discover listing five entries in cyan with their versions and descriptions: identity-scrub@1.0.0, omp-sidebar-extension@0.1.0, omp-worktrunk-extension@0.1.0, omp-software-factory@0.4.0 and omp-tui@0.1.0" width="809">
+  <img src="docs/images/catalog.svg" alt="A shell running omp plugin marketplace add mort-sh/mort-market, which prints Added marketplace, then omp plugin discover listing six entries in cyan with their versions and descriptions: identity-scrub@1.0.0, omp-sidebar-extension@0.1.0, omp-worktrunk-extension@0.1.0, omp-software-factory@0.4.0, omp-portkey-integration@0.1.0 and omp-tui@0.1.0" width="809">
 </p>
 
 This is a catalog, not an application: there is nothing to build or run. omp reads `.omp-plugin/marketplace.json`,
-which lists five entries; Claude Code reads `.claude-plugin/marketplace.json`, which lists the one that works there
+which lists six entries; Claude Code reads `.claude-plugin/marketplace.json`, which lists the one that works there
 too. Every entry is installed with `<name>@mort-market`:
 
 | Entry | What it does |
@@ -23,6 +23,7 @@ too. Every entry is installed with `<name>@mort-market`:
 | **`omp-sidebar-extension`** | An IDE-style file tree in a terminal split pane that follows what the agent reads and writes. omp only. |
 | **`omp-worktrunk-extension`** | Git worktree management inside omp through worktrunk (`wt` / `git-wt`): a widget, a `worktrunk` tool and `/wt-manage`, `/wt-ui`. omp only. |
 | **`omp-software-factory`** | Makes Beads (`bd`) the backbone of a session: claim a task before editing, close it when done, at three enforcement levels (`off`, `nudge`, `strict`). omp only. |
+| **`omp-portkey-integration`** | Portkey's per-model prices for the models reached through a Portkey AI gateway, so recorded costs, `/stats` and model lists show what each request costs. omp only. |
 | **`omp-tui`** | Nine skills for building omp extension UI: components, chrome, overlays, interactive input, theme, tool rendering, previews and recipes. omp only. |
 
 <p align="center">
@@ -76,21 +77,27 @@ The allowlist is `githooks/identity-scrub.conf`; `install.sh` points `core.hooks
 
 ## The omp extensions
 
-The three extensions are separate repositories. The omp catalog installs each one from GitHub at a pinned commit:
+The four extensions are separate repositories. The omp catalog installs each one from GitHub at a pinned commit:
 
 | Entry | Source | Commit |
 |---|---|---|
 | `omp-sidebar-extension` | `github`, `mort-sh/omp-sidebar-extension` | `1991b54` |
 | `omp-worktrunk-extension` | `github`, `mort-sh/omp-worktrunk-extension` | `bcf9733` |
 | `omp-software-factory` | `git-subdir`, `mort-sh/omp-software-factory`, path `plugins/omp-software-factory` | `dcda962` |
+| `omp-portkey-integration` | `github`, `mort-sh/omp-portkey-integration` | `b83ff4f` |
 
 omp clones the repository, checks out that commit and copies the plugin; each extension loads through the
 `omp.extensions` entry in its `package.json`. In a session they show up as the `/filetree` and `/filetree-config`
 commands, `/wt-manage`, `/wt-ui` and the `worktrunk` tool, and `/factory` with the `factory_claim`, `factory_close`,
-`factory_discover` and `factory_status` tools. Each repository's README covers its own use:
+`factory_discover` and `factory_status` tools; `omp-portkey-integration` adds nothing of its own and corrects the
+prices omp records and lists for Portkey-routed models. Each repository's README covers its own use:
 [omp-sidebar-extension](https://github.com/mort-sh/omp-sidebar-extension),
 [omp-worktrunk-extension](https://github.com/mort-sh/omp-worktrunk-extension),
-[omp-software-factory](https://github.com/mort-sh/omp-software-factory).
+[omp-software-factory](https://github.com/mort-sh/omp-software-factory),
+[omp-portkey-integration](https://github.com/mort-sh/omp-portkey-integration).
+
+`omp-portkey-integration` is updated by its own repository: `bun run release-market` there pins its latest release
+here (catalog `sha` and `version`, submodule, the row above and the pictures) and pushes.
 
 This repository also holds them as git submodules under `plugins/`, recorded at the same commits. The submodules are
 for working on the extensions next to the catalog; they are not what gets installed.
@@ -135,7 +142,7 @@ an empty plugin without an error. The extension entries are pinned GitHub source
 means moving the submodule and the catalog `sha` together.
 
 **There is no `omp-tui` for Claude Code.** The skills teach omp's extension API and use `${OMP_PLUGIN_ROOT}`, which
-Claude Code does not substitute, so the bundle is only in the omp catalog. The three omp extensions are TypeScript
+Claude Code does not substitute, so the bundle is only in the omp catalog. The four omp extensions are TypeScript
 extensions for omp and are not in the Claude catalog either.
 
 **Plugins cannot reach outside their folder.** Installing copies each plugin into a cache, so nothing in
@@ -175,13 +182,14 @@ the whole tree, so those would load as part of it):
 </table>
 
 ```text
-.omp-plugin/marketplace.json     the omp catalog: five entries
+.omp-plugin/marketplace.json     the omp catalog: six entries
 .claude-plugin/marketplace.json  the Claude Code catalog: identity-scrub
 plugins/
   identity-scrub/                githooks/ payload and the identity-scrub skill
   omp-sidebar-extension/         submodule, mort-sh/omp-sidebar-extension
   omp-worktrunk-extension/       submodule, mort-sh/omp-worktrunk-extension
   omp-software-factory/          submodule, mort-sh/omp-software-factory (plugin in plugins/omp-software-factory)
+  omp-portkey-integration/       submodule, mort-sh/omp-portkey-integration
 skills/omp-tui/                  the nine omp-tui skills
 scripts/                         check-pins.sh, screenshots.ts, term-svg.ts
 docs/images/                     generated README pictures (do not edit by hand)
