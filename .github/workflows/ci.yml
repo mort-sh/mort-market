@@ -1,0 +1,77 @@
+# The catalog's gate (CONTRIBUTING.md):
+#   conventions  pull requests: the title and every commit subject are Conventional Commits
+#   catalog      every pull request and push to main: check-pins.sh, the sync script's tests, `claude plugin validate
+#                --strict` for each in-repo Claude plugin, and the README pictures against the omp in .github/omp-version
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  conventions:
+    name: Conventional Commits
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check the pull request title and commit subjects
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          pattern='^(feat|fix|perf|refactor|docs|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: [^ ]'
+          bad=0
+          check() {
+            if [ "${#2}" -gt 100 ] || ! printf '%s' "$2" | grep -Eq "$pattern"; then
+              echo "::error::$1 is not a one-line Conventional Commit of at most 100 characters: $2"
+              bad=1
+            fi
+          }
+          check "The pull request title" "$TITLE"
+          while IFS= read -r subject; do
+            case "$subject" in 'Revert "'*) continue ;; esac
+            check "Commit subject" "$subject"
+          done < <(git log --no-merges --format=%s "$BASE..$HEAD")
+          exit "$bad"
+
+  catalog:
+    name: Catalog gate
+    runs-on: ubuntu-latest
+    env:
+      CLAUDE_CODE_VERSION: 2.1.341
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: latest
+      - name: Install omp (the README pictures are drawn with it)
+        run: |
+          bun add -g "@oh-my-pi/pi-coding-agent@$(cat .github/omp-version)"
+          bun pm bin -g >> "$GITHUB_PATH"
+      - name: Catalog shas match the submodules; the root stays clean
+        run: scripts/check-pins.sh
+      - name: Sync script tests
+        run: bun test scripts
+      - name: Claude plugin manifests
+        run: |
+          for dir in plugins/*/; do
+            dir="${dir%/}"
+            [ -f "$dir/.claude-plugin/plugin.json" ] || continue
+            [ "$(git ls-files -s -- "$dir" | awk 'NR == 1 {print $1}')" = 160000 ] && continue
+            npx -y "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION" plugin validate "./$dir" --strict
+          done
+      - name: README pictures
+        run: bun scripts/screenshots.ts --check
