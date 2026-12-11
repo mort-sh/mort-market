@@ -1,0 +1,35 @@
+name: Catalog or install problem
+description: Adding the marketplace or installing an entry fails, or the catalog lists the wrong version.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        A bug inside an installed extension belongs in that extension's repository (the links are on the previous
+        page). Leave out API keys and anything else private.
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      placeholder: omp-worktrunk-extension@mort-market
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: harness
+    attributes:
+      label: omp or Claude Code version
+      description: "`omp --version` or `claude --version`"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      render: text
