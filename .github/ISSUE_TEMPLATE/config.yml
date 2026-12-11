@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: omp-sidebar-extension bug or idea
+    url: https://github.com/mort-sh/omp-sidebar-extension/issues/new/choose
+    about: The file-tree sidebar itself.
+  - name: omp-worktrunk-extension bug or idea
+    url: https://github.com/mort-sh/omp-worktrunk-extension/issues/new/choose
+    about: Worktrunk inside omp.
+  - name: omp-software-factory bug or idea
+    url: https://github.com/mort-sh/omp-software-factory/issues/new/choose
+    about: The Beads workflow extension.
+  - name: omp-portkey-integration bug or idea
+    url: https://github.com/mort-sh/omp-portkey-integration/issues/new/choose
+    about: Portkey pricing in omp.

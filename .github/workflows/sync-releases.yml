@@ -1,0 +1,42 @@
+# Keeps the catalog on every extension's newest release (CONTRIBUTING.md, "Extension releases"). Every hour, and
+# whenever an extension's release job starts it, `bun scripts/sync-releases.ts --push` finds each extension's newest
+# vX.Y.Z tag and, when the catalog pins anything else, moves the catalog entry, the submodule, the README and its
+# pictures to it, runs check-pins.sh and pushes the commit to main. A run with nothing new changes nothing.
+name: Sync releases
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      entry:
+        description: Catalog entry to sync (empty for every extension)
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-releases
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Pin the newest releases
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: latest
+      - name: Install omp (the README pictures are drawn with it)
+        run: |
+          bun add -g "@oh-my-pi/pi-coding-agent@$(cat .github/omp-version)"
+          bun pm bin -g >> "$GITHUB_PATH"
+      - name: Pin and push
+        env:
+          ENTRY: ${{ inputs.entry }}
+        run: bun scripts/sync-releases.ts --push ${ENTRY:+--entry "$ENTRY"}

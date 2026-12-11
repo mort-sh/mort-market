@@ -1,0 +1,16 @@
+name: Catalog request
+description: A plugin, skill or extension the catalog should list, or a change to an existing entry.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What to add or change
+      description: The entry, where its source lives, and which harnesses it works in (omp, Claude Code or both).
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What it lets users do.

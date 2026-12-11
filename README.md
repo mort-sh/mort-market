@@ -96,8 +96,9 @@ prices omp records and lists for Portkey-routed models. Each repository's README
 [omp-software-factory](https://github.com/mort-sh/omp-software-factory),
 [omp-portkey-integration](https://github.com/mort-sh/omp-portkey-integration).
 
-`omp-portkey-integration` is updated by its own repository: `bun run release-market` there pins its latest release
-here (catalog `sha` and `version`, submodule, the row above and the pictures) and pushes.
+Each pin is an extension's newest release: a `vX.Y.Z` tag with a GitHub release, made by that repository's release
+job. The **Sync releases** workflow here (`scripts/sync-releases.ts`) checks every hour, and is started by each release
+job, and moves the catalog `sha` and `version`, the submodule, the row above and the pictures to a new release.
 
 This repository also holds them as git submodules under `plugins/`, recorded at the same commits. The submodules are
 for working on the extensions next to the catalog; they are not what gets installed.
@@ -163,7 +164,12 @@ git submodule update --init                          # the extension repositorie
 scripts/check-pins.sh                                # catalog shas match the submodules; root stays clean
 claude plugin validate ./plugins/<name> --strict     # each Claude plugin
 bun scripts/screenshots.ts                           # regenerate docs/images/*.svg (--check compares instead)
+bun test scripts                                     # tests of the release sync
+bun scripts/sync-releases.ts --dry-run               # which extension releases the catalog does not pin yet
 ```
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the conventions for commits and pull requests and how extension releases reach the
+catalog.
 
 `scripts/check-pins.sh` fails when a catalog `sha` differs from the commit its submodule is recorded at, when a
 `git-subdir` path is missing at that commit, when a submodule entry uses a `./` source, or when the repository root
@@ -191,7 +197,8 @@ plugins/
   omp-software-factory/          submodule, mort-sh/omp-software-factory (plugin in plugins/omp-software-factory)
   omp-portkey-integration/       submodule, mort-sh/omp-portkey-integration
 skills/omp-tui/                  the nine omp-tui skills
-scripts/                         check-pins.sh, screenshots.ts, term-svg.ts
+scripts/                         check-pins.sh, screenshots.ts, term-svg.ts, sync-releases.ts (+ its tests)
+.github/                         CI, the Sync releases workflow, omp-version (the omp CI draws pictures with), templates
 docs/images/                     generated README pictures (do not edit by hand)
 ```
 
