@@ -70,11 +70,11 @@
       "source": {
         "source": "github",
         "repo": "mort-sh/omp-worktrunk-extension",
-        "sha": "f8a9aeef83bbb029cf7c34d757247bdb14c38ebc"
+        "sha": "25fe951b8b3a4b281b953916015152bcb0cadec3"
       },
       "displayName": "omp Worktrunk",
       "description": "Worktrunk (wt / git-wt) git-worktree management inside omp: switch, create, diff, prune, and run hooks for worktrees from a session, with a worktree picker.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": {
         "name": "m0rt",
         "email": "mort@paradox.zone"
