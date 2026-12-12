@@ -1,0 +1,61 @@
+# The catalog on the newest omp (CONTRIBUTING.md): `bun scripts/catalog-integration.ts` installs every entry of
+# .omp-plugin/marketplace.json from a clone of HEAD, as users get them, and checks them together in a real omp session.
+# Runs on every pull request and push to main, and daily, so an omp release that breaks a pinned extension is caught
+# within a day; a failed daily run opens an issue (or comments on the open one).
+name: Catalog integration
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "53 6 * * *"
+  workflow_dispatch:
+    inputs:
+      omp:
+        description: omp version or npm tag (latest, canary) to test against
+        default: latest
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-integration-${{ github.ref }}-${{ inputs.omp || 'latest' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  integration:
+    name: omp ${{ inputs.omp || 'latest' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    env:
+      OMP: ${{ inputs.omp || 'latest' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: latest
+      - name: Install omp
+        run: |
+          bun add --global "@oh-my-pi/pi-coding-agent@$OMP"
+          bun pm bin --global >> "$GITHUB_PATH"
+      - name: Catalog integration checks
+        run: bun scripts/catalog-integration.ts
+      - name: Report a failed daily run
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Catalog integration fails on the latest omp"
+          body="The daily catalog integration run against omp \`$OMP\` failed: $RUN_URL"
+          number=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" \
+            --jq "map(select(.pull_request == null and .title == \"$title\")) | .[0].number // empty")
+          if [ -n "$number" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$number/comments" -f body="$body" > /dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -f body="$body" > /dev/null
+          fi
