@@ -41,11 +41,14 @@ survive them. CI rejects a pull request whose title or commit subjects do not fo
 
   ```bash
   scripts/check-pins.sh                              # catalog shas match the submodules; the root stays clean
-  bun test scripts                                   # the sync script's tests
+  bun test scripts                                   # the tests of the sync and integration scripts
   claude plugin validate ./plugins/<name> --strict   # each in-repo Claude plugin you touched
   bun scripts/screenshots.ts --check                 # README pictures, drawn with the omp in .github/omp-version
   ```
 
+- **Catalog integration** must pass too: `bun scripts/catalog-integration.ts` installs every entry from a clone of HEAD
+  into a throwaway omp home and checks them together in a real omp session. CI runs it against the newest omp on
+  every pull request and daily; a failed daily run opens an issue.
 - A user-visible change to an in-repo plugin or skill bumps its `version` in `plugin.json` and both catalogs: omp and
   Claude Code update installs only when it moves.
 - When you draw the pictures with a newer omp, set `.github/omp-version` to that version in the same pull request, so CI

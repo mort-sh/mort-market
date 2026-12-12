@@ -13,8 +13,8 @@ Layout:
 - `plugins/<name>/` — in-repo plugins, each with `.claude-plugin/plugin.json` (omp reads it too, for skill/command paths and version).
 - `plugins/omp-sidebar-extension`, `plugins/omp-worktrunk-extension`, `plugins/omp-software-factory`, `plugins/omp-portkey-integration` — git submodules of the extension repos. Each is pinned to its newest `vX.Y.Z` release tag by `scripts/sync-releases.ts`, which the Sync releases workflow runs hourly and each extension's release job starts (catalog `sha`/`version`, submodule, README pin row, pictures). The software-factory repo is itself a marketplace; its plugin lives at `plugins/omp-software-factory/plugins/omp-software-factory`.
 - `skills/omp-tui/<skill>/SKILL.md` — standalone skills, shipped as the `omp-tui` bundle.
-- `scripts/check-pins.sh`, `scripts/screenshots.ts`, `scripts/term-svg.ts`, `scripts/sync-releases.ts` (+ `.test.ts`) — repo tooling (not plugin payloads).
-- `.github/` — CI (`ci.yml`), the release sync (`sync-releases.yml`), `omp-version` (the omp CI draws the pictures with; bump it when you regenerate them with a newer omp), issue and PR templates.
+- `scripts/check-pins.sh`, `scripts/screenshots.ts`, `scripts/term-svg.ts`, `scripts/sync-releases.ts`, `scripts/catalog-integration.ts` (each + `.test.ts`) — repo tooling (not plugin payloads).
+- `.github/` — CI (`ci.yml`), the release sync (`sync-releases.yml`), the catalog on the newest omp (`catalog-integration.yml`), `omp-version` (the omp CI draws the pictures with; bump it when you regenerate them with a newer omp), issue and PR templates.
 - `CONTRIBUTING.md` — commit and pull request conventions, shared with the extension repos, and how releases reach the catalog.
 - `docs/images/` — generated README pictures (do not edit by hand).
 
@@ -49,12 +49,14 @@ Required before every commit:
 scripts/check-pins.sh                               # catalog shas match submodules; root stays clean
 claude plugin validate ./plugins/<name> --strict    # each Claude plugin you touched
 bun scripts/screenshots.ts --check                  # README pictures still match omp's and check-pins' output
-bun test scripts                                    # sync-releases tests
+bun test scripts                                    # sync-releases and catalog-integration tests
 ```
 
 CI runs the same gate (`.github/workflows/ci.yml`). Commits are one-line Conventional Commits (`CONTRIBUTING.md`); pull request titles too, since they are squash-merged.
 
 `--strict` promotes unrecognized-field warnings to errors; unrecognized fields otherwise load fine at runtime, so without it a typo'd key passes silently.
+
+omp catalog on the installed omp, automated: `bun scripts/catalog-integration.ts` clones HEAD without submodules into a throwaway home, installs every entry, runs `omp plugin doctor`, and checks in a real omp session (stub model on 127.0.0.1) that each extension's tools and commands and every `omp-tui` skill are there and a prompt completes with all of them loaded. It tests committed HEAD, not the working tree. The **Catalog integration** workflow runs it on every pull request, every push to `main` and daily against the newest omp; a failed daily run opens an issue. A new extension entry needs its tools and commands in `EXPECTED` (its test fails until they are there).
 
 Claude catalog end to end — the only way to confirm `.claude-plugin/marketplace.json` parses *and* every `source` resolves:
 
