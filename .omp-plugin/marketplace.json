@@ -40,11 +40,11 @@
       "source": {
         "source": "github",
         "repo": "mort-sh/omp-sidebar-extension",
-        "sha": "1991b54e133d49c15f644b8570dc39733031df2a"
+        "sha": "f77a2b6f784a29e83bd6961892464642f1aa346c"
       },
       "displayName": "omp File Tree Sidebar",
       "description": "IDE-style file-tree sidebar for omp that follows what the agent reads and writes, in a terminal split pane (Windows Terminal, tmux, Zellij).",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {
         "name": "m0rt",
         "email": "mort@paradox.zone"
@@ -102,11 +102,11 @@
         "url": "https://github.com/mort-sh/omp-software-factory.git",
         "path": "plugins/omp-software-factory",
         "ref": "main",
-        "sha": "ea28acaebc5c2548a8df8639f606bcd8223285d6"
+        "sha": "27ee0f30975301c4e3500bd5b056e2b5ad9c6404"
       },
       "displayName": "omp Software Factory",
       "description": "Beads-driven workflow for omp: claim before you edit, close when done. Three enforcement levels (off / nudge / strict), switchable from the TUI.",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "author": {
         "name": "m0rt",
         "email": "mort@paradox.zone"
