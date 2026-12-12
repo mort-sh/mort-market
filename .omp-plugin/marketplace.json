@@ -102,11 +102,11 @@
         "url": "https://github.com/mort-sh/omp-software-factory.git",
         "path": "plugins/omp-software-factory",
         "ref": "main",
-        "sha": "27ee0f30975301c4e3500bd5b056e2b5ad9c6404"
+        "sha": "9c7b18483e6071dd0d54baa8e022debcc6f85bf4"
       },
       "displayName": "omp Software Factory",
       "description": "Beads-driven workflow for omp: claim before you edit, close when done. Three enforcement levels (off / nudge / strict), switchable from the TUI.",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "author": {
         "name": "m0rt",
         "email": "mort@paradox.zone"
