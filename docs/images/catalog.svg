@@ -48,7 +48,7 @@
 <text x="404.4" y="226" textLength="33.6" fill="#d7dae0" opacity="0.6">that</text>
 <text x="446.4" y="226" textLength="50.4" fill="#d7dae0" opacity="0.6">don't.</text>
 <text x="34.8" y="246" textLength="176.4" fill="#00cdcd">omp-sidebar-extension</text>
-<text x="211.2" y="246" textLength="50.4" fill="#d7dae0">@0.2.0</text>
+<text x="211.2" y="246" textLength="50.4" fill="#d7dae0">@0.3.0</text>
 <text x="51.6" y="266" textLength="75.6" fill="#d7dae0" opacity="0.6">IDE-style</text>
 <text x="135.6" y="266" textLength="75.6" fill="#d7dae0" opacity="0.6">file-tree</text>
 <text x="219.6" y="266" textLength="58.8" fill="#d7dae0" opacity="0.6">sidebar</text>
