@@ -14,3 +14,7 @@
 	path = plugins/omp-portkey-integration
 	url = https://github.com/mort-sh/omp-portkey-integration
 	branch = main
+[submodule "plugins/omp-graphify"]
+	path = plugins/omp-graphify
+	url = https://github.com/mort-sh/omp-graphify
+	branch = main

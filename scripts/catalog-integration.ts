@@ -34,6 +34,7 @@ export const EXPECTED: Record<string, { tools?: string[]; commands?: string[] }>
 		commands: ["factory"],
 	},
 	"omp-portkey-integration": {},
+	"omp-graphify": { tools: ["code_graph"], commands: ["graphify"] },
 };
 
 class UsageError extends Error {}
@@ -213,6 +214,20 @@ async function main(): Promise<number> {
 		const names = entryNames(
 			JSON.parse(fs.readFileSync(path.join(clone, ".omp-plugin", "marketplace.json"), "utf8")),
 		);
+		if (names.includes("omp-graphify")) {
+			// code_graph is offered only in projects with a graph. Seed one without requiring the graphify CLI in CI.
+			const graphDir = path.join(project, "graphify-out");
+			fs.mkdirSync(graphDir);
+			fs.writeFileSync(path.join(project, "hello.ts"), 'export const greeting = "hello";\n');
+			fs.writeFileSync(
+				path.join(graphDir, "graph.json"),
+				JSON.stringify({
+					nodes: [{ id: "hello_greeting", label: "greeting", file_type: "code", source_file: "hello.ts", source_location: "L1" }],
+					links: [],
+				}),
+			);
+			fs.writeFileSync(path.join(agentDir, "omp-graphify.json"), JSON.stringify({ auto: "off" }));
+		}
 		fs.writeFileSync(
 			path.join(agentDir, "models.yml"),
 			`${JSON.stringify({ providers: { stub: { baseUrl: `http://127.0.0.1:${stub.port}/v1`, api: "openai-completions", apiKey: "sk-catalog", models: [{ id: "stub-model", name: "Stub", contextWindow: 128_000, maxTokens: 4_096 }] } } }, null, 2)}\n`,

@@ -159,6 +159,36 @@
       ]
     },
     {
+      "name": "omp-graphify",
+      "source": {
+        "source": "github",
+        "repo": "mort-sh/omp-graphify",
+        "sha": "87b65d3cfb2cb6d7fea387bb55ae5b7a5b278b4a"
+      },
+      "displayName": "omp Graphify",
+      "description": "Code graph lookups, search recovery and background graph updates.",
+      "version": "0.1.0",
+      "author": {
+        "name": "m0rt",
+        "email": "mort@paradox.zone"
+      },
+      "homepage": "https://github.com/mort-sh/omp-graphify",
+      "repository": "https://github.com/mort-sh/omp-graphify",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "omp",
+        "extension",
+        "graphify",
+        "knowledge-graph",
+        "code-search"
+      ],
+      "tags": [
+        "omp",
+        "extension"
+      ]
+    },
+    {
       "name": "omp-tui",
       "source": "./",
       "skills": [

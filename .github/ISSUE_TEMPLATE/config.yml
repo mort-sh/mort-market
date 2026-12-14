@@ -12,3 +12,6 @@ contact_links:
   - name: omp-portkey-integration bug or idea
     url: https://github.com/mort-sh/omp-portkey-integration/issues/new/choose
     about: Portkey pricing in omp.
+  - name: omp-graphify bug or idea
+    url: https://github.com/mort-sh/omp-graphify/issues/new/choose
+    about: Graphify code graphs in omp.

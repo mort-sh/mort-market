@@ -2,7 +2,8 @@
 
 mort-market is the catalog users install the mort-sh omp extensions and skills from. It shares its commit and pull
 request conventions with the extension repositories
-([omp-portkey-integration](https://github.com/mort-sh/omp-portkey-integration),
+([omp-graphify](https://github.com/mort-sh/omp-graphify),
+[omp-portkey-integration](https://github.com/mort-sh/omp-portkey-integration),
 [omp-sidebar-extension](https://github.com/mort-sh/omp-sidebar-extension),
 [omp-software-factory](https://github.com/mort-sh/omp-software-factory),
 [omp-worktrunk-extension](https://github.com/mort-sh/omp-worktrunk-extension)), each of which has a CONTRIBUTING.md
