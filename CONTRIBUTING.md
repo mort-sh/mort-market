@@ -74,6 +74,20 @@ bun scripts/sync-releases.ts --push                    # what the workflow does 
 
 You can also start the workflow from GitHub: Actions, Sync releases, Run workflow.
 
+## Catalog releases
+
+A catalog release snapshots the pins already on `main`; it does not change them. From a tracked-clean checkout of
+`main` at the same commit as GitHub's `main`, choose a stable `vX.Y.Z` newer than every existing stable catalog tag:
+
+```bash
+bash scripts/release.sh vX.Y.Z             # check pins and show the exact commit; publish nothing
+bash scripts/release.sh vX.Y.Z --publish   # with gh authenticated, create the GitHub tag and release
+```
+
+Publishing requires a successful **CI** run for that exact commit. When **Sync releases** pushes with the GitHub
+Actions token, the push does not trigger CI. In GitHub, go to **Actions → CI → Run workflow**, choose `main`, wait
+for it to pass, then retry the publish command. If `main` has advanced, synchronize your checkout and plan again.
+
 ## Issues
 
 Use the catalog problem or catalog request form. A bug in an extension itself belongs in that extension's repository.

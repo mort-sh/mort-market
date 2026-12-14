@@ -1,2 +1,3 @@
 # Claude Code per-machine settings, not shared
 .claude/settings.local.json
+/.omc/
