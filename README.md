@@ -54,6 +54,39 @@ In Claude Code:
 
 Claude Code offers `identity-scrub` only.
 
+### Updating
+
+omp updates mort-mart plugins itself. With this setting, each start refreshes a catalog older than a day and
+installs any new versions:
+
+```bash
+omp config set marketplace.autoUpdate auto
+```
+
+The default, `notify`, only writes to the debug log. To update by hand, refresh the catalog and then upgrade:
+
+```bash
+omp plugin marketplace update mort-mart
+omp plugin upgrade --dry-run   # preview
+omp plugin upgrade
+```
+
+Inside omp the same steps are `/marketplace update mort-mart` and `/marketplace upgrade`. `omp plugin upgrade` reads
+the catalog omp already has, so run `marketplace update` first or it will not see a release from today.
+
+If you added this catalog when it was called mort-market, `marketplace update` stops with "Marketplace catalog name
+changed". Move to the new name once, reinstalling each plugin you use:
+
+```bash
+omp plugin uninstall omp-sidebar-extension@mort-market   # repeat for each installed plugin
+omp plugin marketplace remove mort-market
+omp plugin marketplace add mort-sh/mort-mart
+omp plugin install omp-sidebar-extension@mort-mart        # repeat for each
+```
+
+Uninstall first: omp refuses to install a plugin whose package is still installed from the old catalog. Extension
+settings in `~/.omp` are kept.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/mort-sh/branding/refs/heads/main/Icons/icon_med@0.25x.png" alt="" width="24">
 </p>
