@@ -4,10 +4,10 @@
 //
 // Every picture comes from the real product: the script builds a fixture copy of this repository's tracked files (with
 // the submodules left empty, as a clone has them), runs the installed omp CLI and scripts/check-pins.sh on it with an
-// isolated HOME and colour forced on, and converts their output to SVG. `omp plugin marketplace add mort-sh/mort-market`
+// isolated HOME and colour forced on, and converts their output to SVG. `omp plugin marketplace add mort-sh/mort-mart`
 // runs for real, but a `git` wrapper first on PATH rewrites the GitHub URL omp clones to a bare clone of the fixture, so
 // the clone it makes holds this working tree instead of what is pushed. The script itself draws only the window
-// frame, the shell prompt lines (`~/code $ <command>`, `~/code/mort-market $ <command>`) and the error background behind the check-pins failure.
+// frame, the shell prompt lines (`~/code $ <command>`, `~/code/mort-mart $ <command>`) and the error background behind the check-pins failure.
 // Nothing reads the wall clock or the network, so two runs give identical files.
 import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -59,8 +59,8 @@ const OMP_TUI_SKILLS = [
 
 // ---------------------------------------------------------------------------------------------- fixture
 
-const ROOT = mkdtempSync(join(tmpdir(), "mort-market-shots-"));
-const FIXTURE = join(ROOT, "mort-market");
+const ROOT = mkdtempSync(join(tmpdir(), "mort-mart-shots-"));
+const FIXTURE = join(ROOT, "mort-mart");
 const BIN = join(ROOT, "bin");
 const REAL_GIT = Bun.which("git");
 check(REAL_GIT, "git not on PATH");
@@ -110,13 +110,13 @@ function fixture(): void {
 	}
 	run(["git", "add", "-A"], FIXTURE);
 	run(["git", "commit", "-q", "-m", "fixture"], FIXTURE);
-	run(["git", "clone", "-q", "--bare", FIXTURE, join(ROOT, "mort-market.git")], ROOT);
+	run(["git", "clone", "-q", "--bare", FIXTURE, join(ROOT, "mort-mart.git")], ROOT);
 	// omp clones GitHub `owner/repo` sources over https; point that URL at the bare fixture clone instead.
 	mkdirSync(BIN);
 	const wrapper = join(BIN, "git");
 	writeFileSync(
 		wrapper,
-		`#!/bin/sh\nfor a; do shift; case "$a" in https://github.com/mort-sh/mort-market|https://github.com/mort-sh/mort-market.git) a="file://${ROOT}/mort-market.git";; esac; set -- "$@" "$a"; done\nexec ${REAL_GIT} "$@"\n`,
+		`#!/bin/sh\nfor a; do shift; case "$a" in https://github.com/mort-sh/mort-mart|https://github.com/mort-sh/mort-mart.git) a="file://${ROOT}/mort-mart.git";; esac; set -- "$@" "$a"; done\nexec ${REAL_GIT} "$@"\n`,
 	);
 	chmodSync(wrapper, 0o755);
 }
@@ -155,8 +155,8 @@ const omp = (...args: string[]): string => {
 type Shot = { grid: Grid; panels?: Panel[] };
 
 function hero(): Shot {
-	const added = output(omp("plugin", "marketplace", "add", "mort-sh/mort-market"));
-	once(added, "Added marketplace: mort-sh/mort-market");
+	const added = output(omp("plugin", "marketplace", "add", "mort-sh/mort-mart"));
+	once(added, "Added marketplace: mort-sh/mort-mart");
 	const listed = output(omp("plugin", "discover"));
 	once(listed, "Available Plugins:");
 	for (const p of CATALOG.plugins) {
@@ -165,7 +165,7 @@ function hero(): Shot {
 	}
 	return {
 		grid: [
-			...stack(promptLine("omp plugin marketplace add mort-sh/mort-market"), added),
+			...stack(promptLine("omp plugin marketplace add mort-sh/mort-mart"), added),
 			...emptyGrid(FULL_COLUMNS, 1),
 			...promptLine("omp plugin discover"),
 			...listed,
@@ -176,12 +176,12 @@ function hero(): Shot {
 function install(): Shot {
 	let grid: Grid = [];
 	for (const name of LOCAL) {
-		const out = output(omp("plugin", "install", `${name}@mort-market`));
-		once(out, `Installed ${name} from mort-market (${version(name)})`);
-		grid = [...grid, ...promptLine(`omp plugin install ${name}@mort-market`), ...out];
+		const out = output(omp("plugin", "install", `${name}@mort-mart`));
+		once(out, `Installed ${name} from mort-mart (${version(name)})`);
+		grid = [...grid, ...promptLine(`omp plugin install ${name}@mort-mart`), ...out];
 	}
 	const listed = output(omp("plugin", "list"));
-	for (const name of LOCAL) once(listed, `${name}@mort-market (${version(name)})`);
+	for (const name of LOCAL) once(listed, `${name}@mort-mart (${version(name)})`);
 	return { grid: [...grid, ...emptyGrid(FULL_COLUMNS, 1), ...promptLine("omp plugin list"), ...listed] };
 }
 
@@ -198,7 +198,7 @@ function pinsOk(): Shot {
 	check(code === 0, `check-pins failed on the fixture:\n${out}`);
 	const g = output(out, PAIR_COLUMNS);
 	once(g, "check-pins: ok");
-	return { grid: stack(promptLine("scripts/check-pins.sh", PAIR_COLUMNS, "~/code/mort-market"), g) };
+	return { grid: stack(promptLine("scripts/check-pins.sh", PAIR_COLUMNS, "~/code/mort-mart"), g) };
 }
 
 const STALE_SHA = "4db481ee41f6b5a3002c79aaf2635db616e5b7b0";
@@ -217,7 +217,7 @@ function pinsDrift(): Shot {
 	check(locate(g, "catalog sha").length === 1, "drift message missing");
 	once(g, "1 problem(s)");
 	return {
-		grid: stack(promptLine("scripts/check-pins.sh", PAIR_COLUMNS, "~/code/mort-market"), g),
+		grid: stack(promptLine("scripts/check-pins.sh", PAIR_COLUMNS, "~/code/mort-mart"), g),
 		panels: [{ row: 1, rows: g.length, fill: FRAME.toolError }],
 	};
 }
@@ -247,8 +247,8 @@ try {
 	const ok = pinsOk();
 	const drift = pinsDrift();
 	const rows = Math.max(ok.grid.length, drift.grid.length);
-	write("pins-ok", "zsh — mort-market", { grid: pad(ok.grid, rows) });
-	write("pins-drift", "zsh — mort-market", { grid: pad(drift.grid, rows), panels: drift.panels });
+	write("pins-ok", "zsh — mort-mart", { grid: pad(ok.grid, rows) });
+	write("pins-drift", "zsh — mort-mart", { grid: pad(drift.grid, rows), panels: drift.panels });
 } finally {
 	rmSync(ROOT, { recursive: true, force: true });
 }
