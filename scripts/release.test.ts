@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const originUrl = "https://github.com/mort-sh/mort-market.git";
+const originUrl = "https://github.com/mort-sh/mort-mart.git";
 
 function withRepo(check: (repo: {
 	git: (...args: string[]) => string;
@@ -86,7 +86,7 @@ test("plans the exact live main snapshot without adding local refs or publishing
 		write("scratch.txt", "untracked files aren't part of the release\n");
 		const result = release("v1.0.0");
 		expect(result.code).toBe(0);
-		expect(result.stdout).toContain(`Plan: create GitHub release v1.0.0 for mort-sh/mort-market at ${sha}`);
+		expect(result.stdout).toContain(`Plan: create GitHub release v1.0.0 for mort-sh/mort-mart at ${sha}`);
 		expect(git("show-ref")).toBe(refs);
 		expect(existsSync(githubRequest)).toBe(false);
 	});

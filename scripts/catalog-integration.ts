@@ -23,7 +23,7 @@ import * as path from "node:path";
 import { parseArgs } from "node:util";
 
 const ROOT = path.resolve(import.meta.dir, "..");
-const MARKETPLACE = "mort-market";
+const MARKETPLACE = "mort-mart";
 
 /** What each extension registers in omp. */
 export const EXPECTED: Record<string, { tools?: string[]; commands?: string[] }> = {

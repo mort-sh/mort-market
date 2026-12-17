@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "mort-market",
+  "name": "mort-mart",
   "description": "m0rt's oh-my-pi (omp) plugins and skills — git hygiene, workflow tooling, omp extensions, and extension-UI skills.",
   "owner": {
     "name": "m0rt",
@@ -17,8 +17,8 @@
         "name": "m0rt",
         "email": "mort@paradox.zone"
       },
-      "homepage": "https://github.com/mort-sh/mort-market/tree/main/plugins/identity-scrub",
-      "repository": "https://github.com/mort-sh/mort-market",
+      "homepage": "https://github.com/mort-sh/mort-mart/tree/main/plugins/identity-scrub",
+      "repository": "https://github.com/mort-sh/mort-mart",
       "license": "MIT",
       "category": "git",
       "keywords": [
@@ -201,8 +201,8 @@
         "name": "m0rt",
         "email": "mort@paradox.zone"
       },
-      "homepage": "https://github.com/mort-sh/mort-market/tree/main/skills/omp-tui",
-      "repository": "https://github.com/mort-sh/mort-market",
+      "homepage": "https://github.com/mort-sh/mort-mart/tree/main/skills/omp-tui",
+      "repository": "https://github.com/mort-sh/mort-mart",
       "license": "MIT",
       "category": "development",
       "keywords": [

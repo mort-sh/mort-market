@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/mort-sh/branding/refs/heads/main/logos/SOLID/SOLID_MORT_2.png" alt="Mort sigil" width="140">
 </p>
 
-<h1 align="center">mort-market for omp</h1>
+<h1 align="center">mort-mart for omp</h1>
 
 <p align="center">
   A plugin and skills marketplace for <a href="https://omp.sh">omp</a> (oh-my-pi), with a smaller catalog of the same
@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/catalog.svg" alt="A shell running omp plugin marketplace add mort-sh/mort-market, which prints Added marketplace, then omp plugin discover listing seven entries in cyan with their versions and descriptions: identity-scrub@1.0.0, omp-sidebar-extension@0.5.0, omp-worktrunk-extension@0.2.2, omp-software-factory@0.6.3, omp-portkey-integration@0.1.1, omp-graphify@0.1.0 and omp-tui@0.1.0" width="809">
+  <img src="docs/images/catalog.svg" alt="A shell running omp plugin marketplace add mort-sh/mort-mart, which prints Added marketplace, then omp plugin discover listing seven entries in cyan with their versions and descriptions: identity-scrub@1.0.0, omp-sidebar-extension@0.5.0, omp-worktrunk-extension@0.2.2, omp-software-factory@0.6.3, omp-portkey-integration@0.1.1, omp-graphify@0.1.0 and omp-tui@0.1.0" width="809">
 </p>
 
 This is a catalog, not an application: there is nothing to build or run. omp reads `.omp-plugin/marketplace.json`,
 which lists seven entries; Claude Code reads `.claude-plugin/marketplace.json`, which lists the one that works there
-too. Every entry is installed with `<name>@mort-market`:
+too. Every entry is installed with `<name>@mort-mart`:
 
 | Entry | What it does |
 |---|---|
@@ -36,20 +36,20 @@ too. Every entry is installed with `<name>@mort-market`:
 Requires omp 19 (the extensions declare `@oh-my-pi/pi-coding-agent` `^19`) or Claude Code, and `git`.
 
 ```bash
-omp plugin marketplace add mort-sh/mort-market
-omp plugin install identity-scrub@mort-market
+omp plugin marketplace add mort-sh/mort-mart
+omp plugin install identity-scrub@mort-mart
 ```
 
-`marketplace add` clones this repository into `~/.omp/plugins/cache/marketplaces/mort-market` and records it in
+`marketplace add` clones this repository into `~/.omp/plugins/cache/marketplaces/mort-mart` and records it in
 `~/.omp/marketplaces.json`; `install` copies the entry into `~/.omp/plugins/cache/plugins/` and runs
-`bun install --production` there when the entry declares dependencies. `omp plugin install --dry-run <name>@mort-market`
+`bun install --production` there when the entry declares dependencies. `omp plugin install --dry-run <name>@mort-mart`
 previews an install, and `omp plugin discover` lists every entry with its version.
 
 In Claude Code:
 
 ```text
-/plugin marketplace add mort-sh/mort-market
-/plugin install identity-scrub@mort-market
+/plugin marketplace add mort-sh/mort-mart
+/plugin install identity-scrub@mort-mart
 ```
 
 Claude Code offers `identity-scrub` only.
@@ -64,7 +64,7 @@ Claude Code offers `identity-scrub` only.
 any further download:
 
 <p align="center">
-  <img src="docs/images/install.svg" alt="omp plugin install for identity-scrub and omp-tui, each answered in green with Installed and its version (1.0.0, 0.1.0), then omp plugin list showing the two as name@mort-market with (user)" width="809">
+  <img src="docs/images/install.svg" alt="omp plugin install for identity-scrub and omp-tui, each answered in green with Installed and its version (1.0.0, 0.1.0), then omp plugin list showing the two as name@mort-mart with (user)" width="809">
 </p>
 
 `identity-scrub` ships its hooks in `githooks/` and the `identity-scrub` skill that installs, runs and unwinds them.
@@ -100,7 +100,7 @@ the project has a graph. Each repository's README covers its own use:
 [omp-portkey-integration](https://github.com/mort-sh/omp-portkey-integration),
 [omp-graphify](https://github.com/mort-sh/omp-graphify).
 
-Install `omp-graphify` with `omp plugin install omp-graphify@mort-market`. The extension does not bundle the
+Install `omp-graphify` with `omp plugin install omp-graphify@mort-mart`. The extension does not bundle the
 [graphify CLI](https://github.com/Graphify-Labs/graphify): install it with `uv tool install graphifyy` or
 `pipx install graphifyy`, then run `/graphify init` in your project to build its graph.
 
@@ -186,7 +186,7 @@ the whole tree, so those would load as part of it):
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/pins-ok.svg" alt="scripts/check-pins.sh in mort-market printing check-pins: ok"></td>
+<td width="50%"><img src="docs/images/pins-ok.svg" alt="scripts/check-pins.sh in mort-mart printing check-pins: ok"></td>
 <td width="50%"><img src="docs/images/pins-drift.svg" alt="The same check after the sidebar's catalog sha was changed to 4db481e: it reports catalog sha 4db481e… != submodule plugins/omp-sidebar-extension at 1991b54… and 1 problem(s) on a red background"></td>
 </tr>
 <tr>
@@ -218,9 +218,9 @@ tree in place, where the submodules are checked out, and hides the empty-submodu
 The pictures in this README are not hand-drawn: `scripts/screenshots.ts` builds a fixture copy of this repository's
 tracked files (with the submodules left empty, as a clone has them), runs the installed omp CLI and
 `scripts/check-pins.sh` on it with an isolated `HOME` and colour forced on, and converts their output to SVG. `omp
-plugin marketplace add mort-sh/mort-market` runs for real, but a `git` wrapper first on `PATH` rewrites the GitHub
+plugin marketplace add mort-sh/mort-mart` runs for real, but a `git` wrapper first on `PATH` rewrites the GitHub
 URL omp clones to a bare clone of that fixture, so the picture shows this working tree rather than what is pushed.
-The script itself draws only the window frame, the shell prompt lines (`~/code $ <command>`, `~/code/mort-market $
+The script itself draws only the window frame, the shell prompt lines (`~/code $ <command>`, `~/code/mort-mart $
 <command>`) and the error background behind the check-pins failure. Nothing reads the wall clock or the network, so
 two runs give identical files.
 

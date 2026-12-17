@@ -1,6 +1,6 @@
-# Contributing to mort-market
+# Contributing to mort-mart
 
-mort-market is the catalog users install the mort-sh omp extensions and skills from. It shares its commit and pull
+mort-mart is the catalog users install the mort-sh omp extensions and skills from. It shares its commit and pull
 request conventions with the extension repositories
 ([omp-graphify](https://github.com/mort-sh/omp-graphify),
 [omp-portkey-integration](https://github.com/mort-sh/omp-portkey-integration),

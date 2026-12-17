@@ -9,25 +9,25 @@
 <text x="93.6" y="66" textLength="25.2" fill="#d7dae0">omp</text>
 <text x="127.2" y="66" textLength="50.4" fill="#d7dae0">plugin</text>
 <text x="186" y="66" textLength="58.8" fill="#d7dae0">install</text>
-<text x="253.2" y="66" textLength="218.4" fill="#d7dae0">identity-scrub@mort-market</text>
+<text x="253.2" y="66" textLength="201.6" fill="#d7dae0">identity-scrub@mort-mart</text>
 <text x="18" y="86" textLength="8.4" fill="#00cd00">✓</text>
 <text x="34.8" y="86" textLength="75.6" fill="#00cd00">Installed</text>
 <text x="118.8" y="86" textLength="117.6" fill="#00cd00">identity-scrub</text>
 <text x="244.8" y="86" textLength="33.6" fill="#00cd00">from</text>
-<text x="286.8" y="86" textLength="92.4" fill="#00cd00">mort-market</text>
-<text x="387.6" y="86" textLength="58.8" fill="#00cd00">(1.0.0)</text>
+<text x="286.8" y="86" textLength="75.6" fill="#00cd00">mort-mart</text>
+<text x="370.8" y="86" textLength="58.8" fill="#00cd00">(1.0.0)</text>
 <text x="18" y="106" textLength="50.4" fill="#8f97a5">~/code</text>
 <text x="76.8" y="106" textLength="8.4" fill="#febc38">$</text>
 <text x="93.6" y="106" textLength="25.2" fill="#d7dae0">omp</text>
 <text x="127.2" y="106" textLength="50.4" fill="#d7dae0">plugin</text>
 <text x="186" y="106" textLength="58.8" fill="#d7dae0">install</text>
-<text x="253.2" y="106" textLength="159.6" fill="#d7dae0">omp-tui@mort-market</text>
+<text x="253.2" y="106" textLength="142.8" fill="#d7dae0">omp-tui@mort-mart</text>
 <text x="18" y="126" textLength="8.4" fill="#00cd00">✓</text>
 <text x="34.8" y="126" textLength="75.6" fill="#00cd00">Installed</text>
 <text x="118.8" y="126" textLength="58.8" fill="#00cd00">omp-tui</text>
 <text x="186" y="126" textLength="33.6" fill="#00cd00">from</text>
-<text x="228" y="126" textLength="92.4" fill="#00cd00">mort-market</text>
-<text x="328.8" y="126" textLength="58.8" fill="#00cd00">(0.1.0)</text>
+<text x="228" y="126" textLength="75.6" fill="#00cd00">mort-mart</text>
+<text x="312" y="126" textLength="58.8" fill="#00cd00">(0.1.0)</text>
 <text x="18" y="166" textLength="50.4" fill="#8f97a5">~/code</text>
 <text x="76.8" y="166" textLength="8.4" fill="#febc38">$</text>
 <text x="93.6" y="166" textLength="25.2" fill="#d7dae0">omp</text>
@@ -35,12 +35,12 @@
 <text x="186" y="166" textLength="33.6" fill="#d7dae0">list</text>
 <text x="18" y="186" textLength="92.4" fill="#d7dae0" font-weight="700">Marketplace</text>
 <text x="118.8" y="186" textLength="67.2" fill="#d7dae0" font-weight="700">Plugins:</text>
-<text x="34.8" y="226" textLength="218.4" fill="#d7dae0">identity-scrub@mort-market</text>
-<text x="261.6" y="226" textLength="58.8" fill="#d7dae0">(1.0.0)</text>
-<text x="328.8" y="226" textLength="50.4" fill="#d7dae0" opacity="0.6">(user)</text>
-<text x="34.8" y="246" textLength="159.6" fill="#d7dae0">omp-tui@mort-market</text>
-<text x="202.8" y="246" textLength="58.8" fill="#d7dae0">(0.1.0)</text>
-<text x="270" y="246" textLength="50.4" fill="#d7dae0" opacity="0.6">(user)</text>
+<text x="34.8" y="226" textLength="201.6" fill="#d7dae0">identity-scrub@mort-mart</text>
+<text x="244.8" y="226" textLength="58.8" fill="#d7dae0">(1.0.0)</text>
+<text x="312" y="226" textLength="50.4" fill="#d7dae0" opacity="0.6">(user)</text>
+<text x="34.8" y="246" textLength="142.8" fill="#d7dae0">omp-tui@mort-mart</text>
+<text x="186" y="246" textLength="58.8" fill="#d7dae0">(0.1.0)</text>
+<text x="253.2" y="246" textLength="50.4" fill="#d7dae0" opacity="0.6">(user)</text>
 </g>
 <rect x="0.5" y="0.5" width="808" height="269" rx="10" fill="none" stroke="#3d424a"/>
 </svg>

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Plan or publish a tagged snapshot of mort-market's main branch.
+# Plan or publish a tagged snapshot of mort-mart's main branch.
 set -euo pipefail
 export LC_ALL=C
 
@@ -12,12 +12,12 @@ case $# in
   *) usage ;;
 esac
 
-repo=mort-sh/mort-market
+repo=mort-sh/mort-mart
 tag=$1
 stable='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
 [[ "$tag" =~ $stable ]] || fail 'expected a stable vX.Y.Z tag (no leading zeros, prerelease, or build metadata)'
 
-root=$(git rev-parse --show-toplevel) || fail 'run this in a mort-market checkout'
+root=$(git rev-parse --show-toplevel) || fail 'run this in a mort-mart checkout'
 cd "$root"
 branch=$(git symbolic-ref --quiet HEAD) || fail 'check out main before releasing'
 [[ "$branch" == refs/heads/main ]] || fail 'check out main before releasing'
