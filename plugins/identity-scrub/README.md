@@ -4,15 +4,15 @@ A `pre-push` hook that guarantees every commit in the repository's history
 carries an approved author and committer identity, and rewrites the ones that
 don't.
 
-Shipped as a Claude Code plugin from the [`mort-market`](../../README.md)
+Shipped as a Claude Code plugin from the [`mort-mart`](../../README.md)
 marketplace, and usable standalone by copying [`githooks/`](githooks) into any
 repository.
 
 ## Install as a plugin
 
 ```
-/plugin marketplace add mort-sh/mort-market
-/plugin install identity-scrub@mort-market
+/plugin marketplace add mort-sh/mort-mart
+/plugin install identity-scrub@mort-mart
 ```
 
 Then ask Claude to set the hooks up in a repo, or invoke the skill directly:
