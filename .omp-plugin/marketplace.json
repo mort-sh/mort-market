@@ -133,11 +133,11 @@
       "source": {
         "source": "github",
         "repo": "mort-sh/omp-portkey-integration",
-        "sha": "5e306392259d4bdff6dcaa2d682d00c71a5eef71"
+        "sha": "883ddeed91cb4968cc67b673b12e3866961a2798"
       },
       "displayName": "omp Portkey Integration",
       "description": "Portkey's per-model prices for models reached through a Portkey AI gateway in omp, so recorded costs, /stats and model lists show what each request costs.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": {
         "name": "m0rt",
         "email": "mort@paradox.zone"
@@ -163,11 +163,11 @@
       "source": {
         "source": "github",
         "repo": "mort-sh/omp-graphify",
-        "sha": "87b65d3cfb2cb6d7fea387bb55ae5b7a5b278b4a"
+        "sha": "8d91f509199fe96800cbff21f0fa283bac3b5a9c"
       },
       "displayName": "omp Graphify",
       "description": "Code graph lookups, search recovery and background graph updates.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "m0rt",
         "email": "mort@paradox.zone"
