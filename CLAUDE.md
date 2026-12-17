@@ -62,10 +62,10 @@ Claude catalog end to end — the only way to confirm `.claude-plugin/marketplac
 
 ```bash
 claude plugin marketplace add ./ --scope local
-claude plugin list --available --json        # plugins under .available, keyed <plugin>@mort-market
-claude plugin install <name>@mort-market --scope local   # listing succeeding is not proof installing works
-claude plugin uninstall <name>@mort-market --scope local
-claude plugin marketplace remove mort-market --scope local
+claude plugin list --available --json        # plugins under .available, keyed <plugin>@mort-mart
+claude plugin install <name>@mort-mart --scope local   # listing succeeding is not proof installing works
+claude plugin uninstall <name>@mort-mart --scope local
+claude plugin marketplace remove mort-mart --scope local
 ```
 
 `--scope local` confines the registration to this directory; the JSON it leaves in `.claude/settings.local.json` is gitignored.
@@ -74,8 +74,8 @@ omp catalog end to end. Test from a **real clone with an isolated `HOME`**: `omp
 
 ```bash
 T=$(mktemp -d) && mkdir "$T/home" && cd "$T"
-HOME="$T/home" omp plugin marketplace add mort-sh/mort-market
-HOME="$T/home" omp plugin install <name>@mort-market            # every entry, incl. omp-tui
+HOME="$T/home" omp plugin marketplace add mort-sh/mort-mart
+HOME="$T/home" omp plugin install <name>@mort-mart            # every entry, incl. omp-tui
 HOME="$T/home" omp plugin list
 HOME="$T/home" omp plugin doctor              # 0 errors ("package_manifest: Not created yet" is expected)
 HOME="$T/home" omp render-system              # skills listed; extension tools (factory_*, worktrunk) present
