@@ -163,11 +163,11 @@
       "source": {
         "source": "github",
         "repo": "mort-sh/omp-graphify",
-        "sha": "b92f12b7b74346d8dc83fbee37f2b80855ade213"
+        "sha": "7485b779f7286bc08ecf5f0c4124160da9c7e340"
       },
       "displayName": "omp Graphify",
       "description": "Code graph lookups, search recovery and background graph updates.",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "author": {
         "name": "m0rt",
         "email": "mort@paradox.zone"

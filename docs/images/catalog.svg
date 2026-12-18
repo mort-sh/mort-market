@@ -152,7 +152,7 @@
 <text x="454.8" y="466" textLength="58.8" fill="#d7dae0" opacity="0.6">request</text>
 <text x="522" y="466" textLength="50.4" fill="#d7dae0" opacity="0.6">costs.</text>
 <text x="34.8" y="486" textLength="100.8" fill="#00cdcd">omp-graphify</text>
-<text x="135.6" y="486" textLength="50.4" fill="#d7dae0">@0.1.2</text>
+<text x="135.6" y="486" textLength="50.4" fill="#d7dae0">@0.2.0</text>
 <text x="51.6" y="506" textLength="33.6" fill="#d7dae0" opacity="0.6">Code</text>
 <text x="93.6" y="506" textLength="42" fill="#d7dae0" opacity="0.6">graph</text>
 <text x="144" y="506" textLength="67.2" fill="#d7dae0" opacity="0.6">lookups,</text>
