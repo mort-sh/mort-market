@@ -40,11 +40,11 @@
       "source": {
         "source": "github",
         "repo": "mort-sh/omp-sidebar-extension",
-        "sha": "61150a217c72fde5ef30fb26ddf07a3b325ebe5b"
+        "sha": "cb2c6b7fcefac720943f76bed5971a1a01acb32c"
       },
       "displayName": "omp File Tree Sidebar",
       "description": "IDE-style file-tree sidebar for omp that follows what the agent reads and writes, in a terminal split pane (Windows Terminal, tmux, Zellij).",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "author": {
         "name": "m0rt",
         "email": "mort@paradox.zone"
