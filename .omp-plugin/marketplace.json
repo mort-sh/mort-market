@@ -133,11 +133,11 @@
       "source": {
         "source": "github",
         "repo": "mort-sh/omp-portkey-integration",
-        "sha": "883ddeed91cb4968cc67b673b12e3866961a2798"
+        "sha": "53d1eb24b5d7719c30fd36ac33d8817252a8a44f"
       },
       "displayName": "omp Portkey Integration",
       "description": "Portkey's per-model prices for models reached through a Portkey AI gateway in omp, so recorded costs, /stats and model lists show what each request costs.",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "author": {
         "name": "m0rt",
         "email": "mort@paradox.zone"
